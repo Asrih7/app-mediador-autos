@@ -1,0 +1,127 @@
+{
+	"name": "mnv-autos-ng",
+	"$schema": "../../node_modules/nx/schemas/project-schema.json",
+	"projectType": "application",
+	"prefix": "app",
+	"sourceRoot": "apps/mnv-autos-ng/src",
+	"tags": ["scope:app"],
+	"targets": {
+		"build": {
+			"executor": "@angular/build:application",
+			"outputs": ["{options.outputPath}"],
+			"defaultConfiguration": "production",
+			"options": {
+				"outputPath": {
+					"base": "dist/repository",
+					"browser": "."
+				},
+				"browser": "apps/mnv-autos-ng/src/main.ts",
+				"tsConfig": "apps/mnv-autos-ng/tsconfig.app.json",
+				"inlineStyleLanguage": "scss",
+				"stylePreprocessorOptions": {
+					"includePaths": ["libs/shared/src/styles"]
+				},
+				"assets": [
+					{
+						"glob": "**/*",
+						"input": "apps/mnv-autos-ng/public"
+					},
+					{
+						"glob": "**/*",
+						"input": "apps/mnv-autos-ng/src/assets/",
+						"output": "assets"
+					},
+					{
+						"glob": "*.{woff,woff2}",
+						"input": "node_modules/@helvetia-design/assets/src/fonts",
+						"output": "assets/fonts"
+					}
+				],
+				"styles": ["apps/mnv-autos-ng/src/styles.scss"]
+			},
+			"configurations": {
+				"docker": {
+					"fileReplacements": [
+						{
+							"replace": "apps/mnv-autos-ng/src/environments/environment.ts",
+							"with": "apps/mnv-autos-ng/src/environments/environment.docker.ts"
+						}
+					],
+					"optimization": {
+						"scripts": true,
+						"styles": true,
+						"fonts": false
+					},
+					"outputHashing": "all",
+					"sourceMap": true,
+					"namedChunks": false,
+					"aot": true,
+					"extractLicenses": false,
+					"budgets": [
+						{
+							"type": "initial",
+							"maximumWarning": "2mb",
+							"maximumError": "5mb"
+						},
+						{
+							"type": "anyComponentStyle",
+							"maximumWarning": "6kb",
+							"maximumError": "10kb"
+						}
+					]
+				},
+				"development": {
+					"optimization": false,
+					"extractLicenses": false,
+					"sourceMap": true
+				}
+			}
+		},
+		"serve": {
+			"continuous": true,
+			"executor": "@angular/build:dev-server",
+			"defaultConfiguration": "development",
+			"options": {
+				"proxyConfig": "apps/mnv-autos-ng/proxy.config.json"
+			},
+			"configurations": {
+				"production": {
+					"buildTarget": "mnv-autos-ng:build:production"
+				},
+				"development": {
+					"buildTarget": "mnv-autos-ng:build:development"
+				}
+			},
+			"readyWhen": {
+				"signal": true
+			}
+		},
+		"lint": {
+			"inputs": [
+				"default",
+				"^default",
+				"{workspaceRoot}/.eslintrc.json",
+				"{workspaceRoot}/.eslintignore",
+				"{workspaceRoot}/eslint.config.mjs",
+				"{workspaceRoot}/tools/eslint-rules/**/*",
+				{
+					"externalDependencies": ["eslint"]
+				}
+			]
+		},
+		"serve-static": {
+			"continuous": true,
+			"executor": "@nx/web:file-server",
+			"readyWhen": {
+				"signal": true
+			},
+			"dependsOn": ["build"],
+			"options": {
+				"buildTarget": "mnv-autos-ng:build",
+				"port": 4200,
+				"staticFilePath": "dist/repository",
+				"spa": true
+			}
+		}
+	}
+}

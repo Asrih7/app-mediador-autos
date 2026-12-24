@@ -1,0 +1,70 @@
+// Overrides globales e intencionados sobre componentes de Helvetia.
+//
+// Dependen de variables internas de Helvetia (--card-*, --radio-*, --button-*): revisar este fichero en cada
+// actualizacion de @helvetia-design/*. Los overrides locales de un solo componente (::part, --tabs-*) se quedan
+// en el .scss del componente.
+
+// Superficie por defecto de las tarjetas. Sin gap interno: ds-card lo aplica en su <article> (shadow DOM),
+// por lo que la utilidad gap-none no le afecta.
+ds-card {
+	--card-gap: 0;
+	--card-color-background: var(--app-surface-card);
+	--card-color-border: var(--app-surface-card);
+}
+
+ds-card.card-color-purple {
+	--card-color-background: var(--ds-alias-surface-purple-lighter);
+	--card-color-border: var(--ds-alias-surface-purple-lighter);
+}
+
+// ds-card aplica el gap en su <article> interno (shadow DOM), por lo que la utilidad gap-none no le afecta.
+ds-card {
+	--card-gap: 0;
+}
+
+ds-button.is-link {
+	--button-text-decoration: var(--ds-alias-text-text-decoration-underline);
+}
+
+// Menu de acciones de las tablas
+.menu-acciones {
+	ds-item {
+		border-radius: var(--ds-alias-radius-base);
+	}
+
+	ds-item:hover,
+	ds-item:focus-within {
+		background-color: var(--app-surface-selected);
+	}
+}
+
+// Tile de radio con fondo solido al estar seleccionado
+ds-radio.radio-tile-solid {
+	&.is-checked {
+		--radio-tile-base-background-color: var(--ds-alias-surface-primary);
+		--radio-label-font-weight: var(--ds-alias-text-weight-bold);
+		--radio-label-base-color: var(--ds-alias-surface-on-primary);
+	}
+
+	&::part(label) {
+		padding: 0;
+	}
+}
+
+ds-notification,
+ds-snackbar,
+ds-alert-container[type='toast'] {
+	width: fit-content;
+	max-width: 100%;
+	overflow-wrap: anywhere;
+}
+
+ds-alert-container[type='toast'] {
+	margin-inline: auto;
+}
+
+@media print {
+	.no-print {
+		display: none;
+	}
+}

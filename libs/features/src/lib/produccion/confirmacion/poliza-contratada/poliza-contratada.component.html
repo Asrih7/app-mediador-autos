@@ -1,0 +1,64 @@
+<div
+	*transloco="let t; prefix: 'features.produccion.confirmacion.seguro_contratado'"
+	class="flex flex-direction-column gap-base"
+>
+	<lib-tarjeta-confirmacion
+		[titulo]="poliza().nombreProducto"
+		[referenciaLabel]="t('numero_label')"
+		[referencia]="poliza().numeroPoliza"
+	>
+		<div
+			class="flex align-items-end justify-content-space-between gap-base p-base touch:flex-direction-column touch:align-items-start"
+		>
+			<dl class="policy-data ds-grid is-multiline flex-1 w-full gap-sm">
+				<div class="ds-col is-6 tablet:is-4 desktop:is-2">
+					<dt>{{ t('cliente_label') }}</dt>
+					<dd>{{ poliza().cliente }}</dd>
+				</div>
+				<div class="ds-col is-6 tablet:is-4 desktop:is-2">
+					<dt>{{ t('segmentacion_label') }}</dt>
+					<dd>
+						<ds-tag color="purple-light">{{ poliza().segmentacion }}</ds-tag>
+					</dd>
+				</div>
+				<div class="ds-col is-6 tablet:is-4 desktop:is-2">
+					<dt>{{ t('estado_label') }}</dt>
+					<dd>
+						<ds-tag [color]="poliza().estadoActivo ? 'green-light' : undefined">{{ poliza().estado }}</ds-tag>
+					</dd>
+				</div>
+				<div class="ds-col is-6 tablet:is-4 desktop:is-2">
+					<dt>{{ t('inicio_label') }}</dt>
+					<dd>{{ poliza().inicioCobertura }}</dd>
+				</div>
+				<div class="ds-col is-6 tablet:is-4 desktop:is-2">
+					<dt>{{ t('fin_label') }}</dt>
+					<dd>{{ poliza().finCobertura }}</dd>
+				</div>
+				<div class="ds-col is-6 tablet:is-4 desktop:is-2">
+					<dt>{{ t('prima_label') }}</dt>
+					<dd class="font-weight-bold">{{ primaFormateada() }} / {{ t('anio') }}</dd>
+				</div>
+			</dl>
+			<ds-button color="link" [loading]="descargando()" (click)="descargarPoliza()">
+				<span class="inline-flex align-items-center gap-sm">
+					<ds-icon [svg]="iconoDescargar" size="sm" aria-hidden="true"></ds-icon>
+					{{ t('descargar') }}
+				</span>
+			</ds-button>
+		</div>
+	</lib-tarjeta-confirmacion>
+
+	@if (errorDescarga(); as error) {
+		<ds-notification color="outline-yellow" role="status">
+			{{ t(error) }}
+		</ds-notification>
+	}
+
+	<div>
+		<ds-checkbox [checked]="recibirDomicilio()" [readonly]="true">{{ t('recibir_domicilio') }}</ds-checkbox>
+		@if (recibirDomicilio()) {
+			<p class="mt-xs mb-none text-grey">{{ t('domicilio_pendiente') }}</p>
+		}
+	</div>
+</div>

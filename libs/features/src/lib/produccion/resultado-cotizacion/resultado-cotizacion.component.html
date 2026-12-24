@@ -1,0 +1,22 @@
+<div *transloco="let t; prefix: 'features.produccion.confirmacion'" class="flex flex-direction-column gap-base">
+	<ds-notification color="outline-green">
+		<div class="flex flex-direction-column gap-sm">
+			<ds-heading level="h3">{{ titulo() }}</ds-heading>
+			<div>
+				<p class="m-none font-weight-bold">{{ t('numero_label') }}</p>
+				<p class="m-none">{{ numeroCotizacion() }}</p>
+			</div>
+		</div>
+	</ds-notification>
+
+	<div class="flex justify-content-end gap-sm mobile:flex-direction-column mobile:align-items-stretch">
+		<ds-button color="secondary" (click)="nuevoPresupuesto.emit()">
+			{{ t('nuevo_presupuesto') }}
+		</ds-button>
+		@if (mostrarListado()) {
+			<ds-button color="primary" (click)="irListado.emit()">
+				{{ t('ir_listado') }}
+			</ds-button>
+		}
+	</div>
+</div>

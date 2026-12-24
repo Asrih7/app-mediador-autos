@@ -1,0 +1,12 @@
+/* Permite alcanzar elementos del shadow DOM */
+ds-accordion {
+    /* El fondo va en el part "header" (h3 que contiene summary + marker) para cubrir todo el encabezado. */
+    &::part(header) {
+        background-color: var(--ds-alias-surface-purple-light);
+        border-radius: var(--accordion-radius, inherit);
+    }
+
+    &::part(summary) {
+        padding: var(--ds-alias-space-gap-sm);
+    }
+}

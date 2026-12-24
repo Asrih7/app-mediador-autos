@@ -1,0 +1,45 @@
+<div class="flex flex-direction-column gap-base w-full max-w-screen" *transloco="let t">
+	@if (store.errorValidacion() !== null) {
+		<ds-notification [heading]="t('features.cliente.validacion.error_title')" color="outline-red">
+			{{ store.errorValidacion() || t('features.cliente.validacion.error_generico') }}
+		</ds-notification>
+	}
+
+	<lib-cliente-busqueda
+		[isSearching]="store.isSearching()"
+		[errorMsg]="store.errorMsg()"
+		(searchClient)="store.buscarCliente($event)"
+	></lib-cliente-busqueda>
+
+	@if (store.state().flujoBusqueda === 'ENCONTRADO' || store.state().flujoBusqueda === 'COMPLETAR_MANUAL') {
+		<!-- BLOQUE A: DATOS PERSONALES DEL CLIENTE -->
+		@defer (on immediate) {
+			<lib-datos-personales
+				[state]="datosPersonales()"
+				[documentTypes]="documentTypes"
+				[nationalities]="store.nationalities()"
+				[nationalitiesLoading]="store.nationalitiesLoading()"
+				[nationalitiesError]="store.nationalitiesError()"
+				(retryNationalities)="store.cargarPaises()"
+				[showNifNationality]="true"
+				(dataChange)="onDatosPersonalesChange($event)"
+			></lib-datos-personales>
+		}
+
+		<!-- BLOQUE B: DIRECCIÓN DEL CLIENTE -->
+		@defer (on idle) {
+			<ds-card class="mt-base w-full px-lg" flat>
+				<ds-card-content>
+					<lib-direccion-cliente
+						[titulo]="t('features.cliente.sections.direccion_cliente.titulo_bloque')"
+						tituloNivel="h3"
+						busquedaColumnClass="is-12"
+						columnClass="is-6 mobile:is-12"
+						[direccion]="store.direccion()"
+						(direccionChange)="store.updateDireccion($event)"
+					></lib-direccion-cliente>
+				</ds-card-content>
+			</ds-card>
+		}
+	}
+</div>

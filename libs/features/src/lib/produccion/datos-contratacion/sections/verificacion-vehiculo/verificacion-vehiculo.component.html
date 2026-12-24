@@ -1,0 +1,42 @@
+<lib-card-accordion
+	*transloco="let t; prefix: 'features.produccion.datos_contratacion.vehiculo'"
+	[title]="t('titulo')"
+	[icon]="iconoVehiculo"
+	[isActive]="true"
+	[collapsible]="false"
+>
+	<div class="p-base">
+		<div class="flex flex-direction-row align-items-center gap-sm">
+			<ds-input
+				class="flex-1"
+				[label]="t('matricula')"
+				[required]="true"
+				[value]="borrador()"
+				[placeholder]="t('matricula_placeholder')"
+				(dsInput)="onMatriculaInput($event)"
+			></ds-input>
+			<ds-button color="secondary" [disabled]="!puedeConfirmar()" [loading]="verificando()" (dsClick)="onConfirmar()">{{
+				t('confirmar')
+			}}</ds-button>
+		</div>
+
+		<p class="flex flex-direction-row align-items-center gap-xs text-sm mt-sm mb-none">
+			<ds-icon color="info" size="sm" [svg]="iconoInfo" aria-hidden="true"></ds-icon>
+			<span>{{ t('ayuda') }}</span>
+		</p>
+
+		@switch (verificacion().estado) {
+			@case ('COINCIDE') {
+				<ds-notification color="success" class="mt-base">{{ t('coincide') }}</ds-notification>
+			}
+			@case ('NO_COINCIDE') {
+				<ds-notification color="warning" class="mt-base">{{
+					t('no_coincide', { campos: camposDiferentes() })
+				}}</ds-notification>
+			}
+			@case ('ERROR') {
+				<ds-notification color="danger" class="mt-base">{{ t('error_generico') }}</ds-notification>
+			}
+		}
+	</div>
+</lib-card-accordion>

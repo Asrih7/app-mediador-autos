@@ -1,0 +1,26 @@
+<ds-card flat color="grey" class="px-lg mb-lg"
+    *transloco="let t; prefix: 'features.conductores.sections.alta'">
+
+    <!-- Alta -->
+    <section class="w-full flex flex-direction-column">
+        @if(!precotizado()) {
+        <ds-heading level="h3" class="mb-base">
+            {{ t('titulo_seccion') }}
+        </ds-heading>
+
+        <!-- Fecha inicio seguro -->
+        <ds-datepicker [label]="t('fecha_label')" [required]="true" [value]="transformDateToIso(state().fechaInicio)"
+            [min]="todayIso" [placeholder]="t('fecha_placeholder')" (dsChange)="onDateChange($event)"></ds-datepicker>
+        }
+
+        <!-- Confirmación -->
+        <div class="flex align-items-center">
+            <ds-checkbox [checked]="state().confirmacion" (dsChange)="onCheckChange($event)">
+            </ds-checkbox>
+            <span class="text-sm">
+                {{ t('confirmacion') }}
+            </span>
+        </div>
+    </section>
+
+</ds-card>

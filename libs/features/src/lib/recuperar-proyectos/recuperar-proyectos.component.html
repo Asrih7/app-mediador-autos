@@ -1,0 +1,129 @@
+<ng-container *transloco="let t; prefix: 'recuperar_proyectos'">
+	<section class="py-lg" [attr.inert]="isLoadingProject() ? '' : null">
+		<ds-heading level="h1" class="mb-lg">{{ t('titulo') }}</ds-heading>
+
+		<ds-input
+			class="w-20rem max-w-full"
+			type="text"
+			[label]="t('buscar')"
+			[required]="false"
+			[placeholder]="t('buscar_placeholder')"
+			(dsInput)="onBuscar($event)"
+		>
+			<ds-icon slot="start" [svg]="iconoBuscar" aria-hidden="true"></ds-icon>
+		</ds-input>
+
+		@if (recuperacionStore.isLoadingList()) {
+			<div class="flex justify-content-center p-lg w-full">
+				<ds-spinner></ds-spinner>
+			</div>
+		} @else if (listado.totalResultados() === 0) {
+			<p role="status">{{ t('sin_resultados') }}</p>
+		} @else {
+			<div class="overflow-x-auto">
+				<table class="ds-table is-wide is-striped" [attr.aria-label]="t('titulo')">
+					<thead>
+						<tr>
+							@for (columna of columnas; track columna) {
+								<th scope="col" [attr.aria-sort]="listado.ordenAria(columna)">
+									<ds-button
+										color="ghost"
+										size="sm"
+										[noWrap]="true"
+										[iconRight]="
+											listado.columnaOrden() === columna && listado.direccionOrden() === 'asc'
+												? 'caret-up'
+												: 'caret-down'
+										"
+										(dsClick)="listado.ordenar(columna)"
+									>
+										{{ t('columnas.' + columna) }}
+									</ds-button>
+								</th>
+							}
+							<th scope="col" class="is-narrow">{{ t('columnas.acciones') }}</th>
+						</tr>
+					</thead>
+					<tbody>
+						@for (proyecto of listado.proyectosVisibles(); track proyecto.numero) {
+							<tr>
+								<td>{{ proyecto.numero }}</td>
+								<td>
+									<span class="inline-flex align-items-center gap-xs white-space-nowrap">
+										<ds-icon [svg]="iconosProducto[proyecto.producto]" size="md" aria-hidden="true"></ds-icon>
+										{{ t('productos.' + proyecto.producto) }}
+									</span>
+								</td>
+								<td>{{ proyecto.documento }}</td>
+								<td>{{ proyecto.nombre }}</td>
+								<td>
+									<ds-tag [color]="coloresEstado[proyecto.estado]">{{ t('estados.' + proyecto.estado) }}</ds-tag>
+								</td>
+								<td>{{ formatearPrima(proyecto.prima) }}</td>
+								<td>{{ formatearFecha(proyecto.fecha) }}</td>
+								<td class="is-narrow">
+									<div class="flex align-items-center justify-content-end gap-xs white-space-nowrap">
+										<ds-button color="link" size="sm" (dsClick)="ejecutarRecuperacionDirecta(proyecto)">{{
+											t('recuperar')
+										}}</ds-button>
+										<ds-button
+											data-popup="recuperar-proyectos-acciones"
+											color="ghost"
+											size="sm"
+											[a11yLabel]="t('acciones_proyecto', { numero: proyecto.numero })"
+											a11yHaspopup="dialog"
+											a11yControls="recuperar-proyectos-acciones"
+											(dsClick)="seleccionarProyecto(proyecto)"
+										>
+											<ds-icon [svg]="iconoMenu" aria-hidden="true"></ds-icon>
+										</ds-button>
+									</div>
+								</td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+
+			<ds-popup
+				#menuAcciones
+				id="recuperar-proyectos-acciones"
+				placement="bottom-end"
+				class="menu-acciones"
+				[closable]="true"
+				[attr.aria-label]="t('acciones_proyecto', { numero: proyectoAcciones()?.numero ?? '' })"
+			>
+				<ds-list>
+					<ds-item variant="button" [label]="t('eliminar')" (dsClick)="cerrarMenuAcciones()">
+						<ds-icon slot="icon" [svg]="iconoEliminar" size="sm" aria-hidden="true"></ds-icon>
+					</ds-item>
+					<ds-item variant="button" [label]="t('descargar')" (dsClick)="cerrarMenuAcciones()">
+						<ds-icon slot="icon" [svg]="iconoDescargar" size="sm" aria-hidden="true"></ds-icon>
+					</ds-item>
+				</ds-list>
+			</ds-popup>
+
+			@if (listado.totalPaginas()> 1) {
+				<ds-pagination
+					[pageRange]="3"
+					[totalPages]="listado.totalPaginas()"
+					[value]="listado.pagina()"
+					(dsChange)="onCambiarPagina($event)"
+					class="my-lg"
+				></ds-pagination>
+			}
+		}
+	</section>
+
+	@if (isLoadingProject()) {
+		<div
+			class="fixed top-0 left-0 w-full h-full z-index-modal bg-white flex flex-direction-column justify-content-center align-items-center gap-base"
+			role="status"
+			aria-busy="true"
+			[attr.aria-label]="t('recuperando')"
+		>
+			<ds-spinner></ds-spinner>
+			<p>{{ t('recuperando') }}</p>
+		</div>
+	}
+</ng-container>

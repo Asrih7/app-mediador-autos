@@ -1,0 +1,20 @@
+:host {
+	display: block;
+	width: 100%;
+}
+
+.confirmation-data {
+	margin: 0;
+
+	dt {
+		border-bottom: var(--ds-alias-border-width-base) solid var(--ds-alias-border-color-grey-light);
+		font-weight: var(--app-label-weight);
+		padding-bottom: var(--ds-alias-space-gap-sm);
+	}
+
+	dd {
+		margin: 0;
+		overflow-wrap: anywhere;
+		padding-top: var(--ds-alias-space-gap-sm);
+	}
+}

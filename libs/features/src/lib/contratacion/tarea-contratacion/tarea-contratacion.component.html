@@ -1,0 +1,67 @@
+<ng-container *transloco="let t; prefix: 'tarea_contratacion'">
+	<section class="py-lg">
+		<ds-card flat class="w-full mb-lg">
+			<ds-card-content class="p-none">
+				<ds-notification color="success" noIcon class="w-full">
+					<div class="flex align-items-center gap-sm">
+						<span
+							class="inline-flex flex-none align-items-center justify-content-center radius-rounded bg-green-light"
+							aria-hidden="true"
+						>
+							<ds-icon [svg]="iconoCheck" size="md"></ds-icon>
+						</span>
+						<ds-heading level="h3">{{ t('titulo') }}</ds-heading>
+					</div>
+				</ds-notification>
+
+				<div class="overflow-x-auto p-base">
+					<table class="ds-table is-wide is-striped" [attr.aria-label]="t('aria_label')">
+						<thead>
+							<tr>
+								<th scope="col">{{ t('columnas.cliente') }}</th>
+								<th scope="col">{{ t('columnas.fecha_grabacion') }}</th>
+								<th scope="col">{{ t('columnas.fecha_efecto') }}</th>
+								<th scope="col">{{ t('columnas.codigo_usuario') }}</th>
+								<th scope="col">{{ t('columnas.estado') }}</th>
+								<th scope="col"></th>
+							</tr>
+						</thead>
+						<tbody>
+							@for (suplemento of suplementos; track suplemento.codigoUsuario + suplemento.fechaGrabacion) {
+								<tr>
+									<td>{{ suplemento.cliente }}</td>
+									<td>{{ suplemento.fechaGrabacion }}</td>
+									<td>{{ suplemento.fechaEfecto }}</td>
+									<td>{{ suplemento.codigoUsuario }}</td>
+									<td>
+										<ds-tag [color]="coloresEstado[suplemento.estado]">{{ t('estados.' + suplemento.estado) }}</ds-tag>
+									</td>
+									<td class="is-narrow">
+										<ds-button color="link" size="sm" icon="download">{{ t('descargar') }}</ds-button>
+									</td>
+								</tr>
+							}
+						</tbody>
+					</table>
+				</div>
+			</ds-card-content>
+		</ds-card>
+
+		<ds-card flat class="w-full">
+			<ds-card-content class="p-base">
+				<div class="flex align-items-center gap-sm mb-base">
+					<ds-icon [svg]="iconoDocumento" size="md" aria-hidden="true"></ds-icon>
+					<ds-heading level="h3">{{ t('tareas.titulo') }}</ds-heading>
+				</div>
+				<ul class="m-none p-none">
+					@for (tarea of tareasPendientes; track tarea.nombre) {
+						<li class="flex align-items-center gap-xs py-sm">
+							<span class="font-weight-bold">{{ tarea.nombre }}</span>
+							<span>{{ t('tareas.vence', { fecha: tarea.vence }) }}</span>
+						</li>
+					}
+				</ul>
+			</ds-card-content>
+		</ds-card>
+	</section>
+</ng-container>

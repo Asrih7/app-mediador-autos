@@ -1,0 +1,29 @@
+:host {
+	display: block;
+}
+
+table {
+	th,
+	td {
+		text-align: left;
+		white-space: nowrap;
+	}
+
+	th {
+		padding: 0;
+	}
+}
+
+dl {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	max-height: 32dvh;
+	max-width: 75vw;
+	overflow-y: auto;
+	white-space: normal;
+	margin: 0;
+}
+
+dd {
+	margin: 0;
+}

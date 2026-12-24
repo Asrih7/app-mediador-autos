@@ -1,0 +1,106 @@
+<ds-card flat class="w-full px-lg" *transloco="let t; prefix: 'features.vehiculos.sections.detalle_vehiculo'">
+	<ds-heading level="h3">
+		{{ t('titulo_informacion') }}
+	</ds-heading>
+
+	<div class="ds-grid is-multiline mt-sm">
+		<!-- FECHA PRIMERA MATRICULACIÓN -->
+		<div class="ds-col is-6 mobile:is-12">
+			<ds-datepicker
+				[label]="t('label_fecha_matriculacion')"
+				[required]="true"
+				[value]="flowState().fechaPrimeraMatriculacion || ''"
+				[max]="maxDateLimit()"
+				[min]="minDateLimit()"
+				[disabled]="isFechaDisabled()"
+				[freeSolo]="isFechaDisabled()"
+				(dsChange)="onDateChange($event)"
+			>
+			</ds-datepicker>
+		</div>
+
+		<!-- TIENE REMOLQUE -->
+		<div class="ds-col is-6 mobile:is-12">
+			<ds-radio-group
+				hideTrigger
+				tile="true"
+				[label]="t('label_tiene_remolque')"
+				[required]="true"
+				[value]="flowState().tieneRemolque ? 'true' : 'false'"
+				(dsChange)="onRemolqueChange($event)"
+			>
+				<ds-radio value="true" class="radio-tile-solid flex flex-auto text-align-center">{{ t('opcion_si') }}</ds-radio>
+				<ds-radio value="false" class="radio-tile-solid flex flex-auto text-align-center">{{ t('opcion_no') }}</ds-radio>
+			</ds-radio-group>
+		</div>
+
+		<!-- CÓDIGO DE ACTIVIDAD -->
+		@if (mostrarCodigoActividad()) {
+			<div class="ds-col is-6 mobile:is-12">
+				<ds-input
+					[label]="t('label_codigo_actividad')"
+					[required]="true"
+					maxLength="4"
+					[value]="$safeNavigationMigration(flowState().versionSeleccionada?.codigoActividad)"
+					(dsInput)="onCodigoActividadChange($event)"
+				></ds-input>
+			</div>
+		}
+
+		<!-- TIPO CARROCERÍA -->
+		@if (mostrarCarroceria()) {
+			<div class="ds-col is-6 mobile:is-12">
+				<ds-select
+					[label]="t('label_tipo_carroceria')"
+					[required]="true"
+					[value]="flowState().carroceriaSeleccionada?.codigo || ''"
+					[disabled]="cargandoCarrocerias()"
+					(dsChange)="onCarroceriaChange($event)"
+					[placeholder]="t('placeholder_selecciona')"
+				>
+					@for (item of tiposCarroceria(); track item.codigo) {
+						<ds-select-option [value]="item.codigo">
+							{{ item.descripcion }}
+						</ds-select-option>
+					}
+				</ds-select>
+			</div>
+		}
+
+		<!-- TIPO DE USO PRINCIPAL -->
+		<div class="ds-col is-6 mobile:is-12">
+			<ds-select
+				[label]="t('label_tipos_uso')"
+				[required]="true"
+				[value]="flowState().tipoUso || ''"
+				(dsChange)="onTipoUsoChange($event)"
+				[placeholder]="t('placeholder_selecciona')"
+			>
+				@for (uso of tiposDeUso(); track uso.value) {
+					<ds-select-option [value]="uso.value">
+						{{ uso.label }}
+					</ds-select-option>
+				}
+			</ds-select>
+		</div>
+
+		@if (flowState().tipoUso === 'OTROS_USOS') {
+			<div class="ds-col is-6 mobile:is-12">
+				<ds-select
+					[label]="t('label_otros_usos_sub')"
+					[required]="true"
+					[value]="flowState().usoOtrosSelected || ''"
+					(dsChange)="onOtrosUsosSubChange($event)"
+					[placeholder]="t('placeholder_selecciona')"
+					[searchable]="true"
+				>
+					@for (subUso of opcionesOtrosUsos; track subUso.value) {
+						<ds-select-option [value]="subUso.value">
+							{{ subUso.label }}
+						</ds-select-option>
+					}
+				</ds-select>
+			</div>
+		}
+	</div>
+</ds-card>

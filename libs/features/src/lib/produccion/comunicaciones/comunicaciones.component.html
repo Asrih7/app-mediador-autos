@@ -1,0 +1,81 @@
+<ds-card
+	*transloco="let t; prefix: 'features.produccion.comunicaciones'"
+	class="w-full px-lg"
+	flat
+	color="grey-light"
+>
+	<ds-card-content class="flex flex-direction-column gap-base">
+		<ds-heading level="h3">{{ t('titulo') }}</ds-heading>
+
+		<div class="ds-grid is-multiline w-full">
+			<ds-input
+				class="ds-col is-4 mobile:is-12"
+				[label]="t('correo.label')"
+				[required]="false"
+				type="email"
+				inputmode="email"
+				autocomplete="email"
+				[value]="state().correoElectronico"
+				[invalid]="emailInvalid()"
+				[invalidText]="emailInvalid() ? t('correo.invalid') : ''"
+				[placeholder]="t('correo.placeholder')"
+				(dsInput)="comunicacionesChange.emit({ correoElectronico: $event.detail ?? '' })"
+			></ds-input>
+
+			<ds-phone-input
+				class="ds-col is-4 mobile:is-12"
+				[label]="t('telefono.label')"
+				[required]="false"
+				[country]="state().telefonoPais ?? 'ES'"
+				[value]="state().telefono || null"
+				[placeholder]="t('telefono.placeholder')"
+				[invalid]="phoneInvalid()"
+				[invalidText]="
+					phoneInvalid() ? (!state().telefonoPais ? t('telefono.prefijoRequerido') : t('telefono.invalid')) : ''
+				"
+				(dsInput)="onTelefonoChange($event)"
+				(dsChange)="onTelefonoChange($event)"
+				(dsCountryChange)="onPaisTelefonoChange($event)"
+			></ds-phone-input>
+
+			<ds-select
+				class="ds-col is-4 mobile:is-12"
+				[label]="t('idioma.label')"
+				[required]="false"
+				[value]="state().idioma"
+				[placeholder]="t('idioma.placeholder')"
+				(dsChange)="onLanguageChange($event)"
+			>
+				@for (language of languages(); track language.value) {
+					<ds-select-option [value]="language.value">
+						{{ language.label }}
+					</ds-select-option>
+				}
+			</ds-select>
+		</div>
+
+		<ds-checkbox
+			[checked]="state().enviarDocumentacionEmail"
+			(dsChange)="comunicacionesChange.emit({ enviarDocumentacionEmail: $event.detail === true })"
+		>
+			{{ t('checks.enviar_documentacion') }}
+		</ds-checkbox>
+
+		<ds-heading level="h5">{{ t('autorizacion_titulo') }}</ds-heading>
+
+		<ds-checkbox
+			[checked]="state().aceptaCesionDatos"
+			(dsChange)="comunicacionesChange.emit({ aceptaCesionDatos: $event.detail === true })"
+		>
+			{{ t('checks.cesion_datos') }}
+		</ds-checkbox>
+
+		<!-- GDCARTPROY-15538 -->
+		<!-- <ds-checkbox
+			[checked]="state().recibirComunicacionesEmail"
+			(dsChange)="comunicacionesChange.emit({ recibirComunicacionesEmail: $event.detail === true })"
+		>
+			{{ t('checks.recibir_comunicaciones') }}
+		</ds-checkbox> -->
+	</ds-card-content>
+</ds-card>

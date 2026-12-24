@@ -1,0 +1,259 @@
+<ds-card
+	flat
+	color="grey"
+	class="px-lg mb-lg"
+	*transloco="let t; prefix: 'features.primas.sections.modalidades'"
+>
+	<section class="w-full flex flex-direction-column">
+		<ds-heading level="h3" class="mb-md">
+			{{ t('titulo_seccion') }}
+		</ds-heading>
+
+		@if (loadingCotizar()) {
+		<!-- Mensaje de carga -->
+		<div class="flex flex-direction-column align-items-center my-3xl">
+			<ds-spinner class="my-md"></ds-spinner>
+			<ds-heading level="h5">{{ t('mensaje_carga') }}</ds-heading>
+		</div>
+		} @else if (modalidadesAgrupadas().length> 0) {
+		<ds-tabs [value]="seleccionGrupo()" (dsChange)="cambiarGrupo($event)">
+			<!-- Tabs de grupos -->
+			@for (grupo of modalidadesAgrupadas(); track grupo.codigo) {
+			<ds-tab [name]="grupo.codigo">{{ grupo.descripcion }}</ds-tab>
+			}
+			<!-- Tab comparativa -->
+			<ds-tab [name]="COMPARATIVA_TAB_VALUE">{{ t('tab_comparativa') }}</ds-tab>
+
+			<!-- Contenido -->
+			@for (grupo of modalidadesAgrupadas(); track grupo.codigo) {
+			<ds-tab-panel [for]="grupo.codigo" class="py-lg">
+				<!-- Carousel de escenarios -->
+				<ds-carousel variant="tile" controls="large" items-per-view="1 tablet:2 desktop:3">
+					<!-- Caso especial: Todo riesgo -->
+					@if (grupo.codigo === TODO_RIESGO_CODE) {
+					<!-- Sin franquicia -->
+					<ds-carousel-item name="sin-franquicia" class="py-none px-xs">
+						@if (!!todoRiesgoSinFranquicia()) {
+						<ds-card class="w-full card-color-white radius-lg" color="grey" fullheight clickable
+							[selected]="todoRiesgoSinFranquicia()?.codigo === this.escenarioSeleccionado()"
+							[class.border-grey-light]="!(todoRiesgoSinFranquicia()?.codigo === this.escenarioSeleccionado())"
+							[class.border-primary]="todoRiesgoSinFranquicia()?.codigo === this.escenarioSeleccionado()"
+							(click)="clickEscenario(todoRiesgoSinFranquicia()!)">
+							<!-- Descripción escenario -->
+							<ds-card-header>
+								<ds-card-title>
+									{{ todoRiesgoSinFranquicia()?.descripcion }}
+								</ds-card-title>
+							</ds-card-header>
+
+							<!-- Contenido -->
+							<ds-card-content>
+								<!-- Precio -->
+								@if (!todoRiesgoSinFranquicia()?.derogacion) {
+								<p class="font-weight-bold text-xl text-align-left">
+									{{
+									$safeNavigationMigration(todoRiesgoSinFranquicia()?.primaTotal)
+									| currency: 'EUR' : 'symbol' : '1.2-2' : 'es-ES'
+									}}
+								</p>
+								}
+
+								<!-- Coberturas incluidas -->
+								<ul class="unordered-list has-icon-check my-lg mx-none pl-md">
+									@for (
+									cobertura of todoRiesgoSinFranquicia()?.coberturasObligatorias;
+									track cobertura.codigo
+									) {
+									<li class="mb-xs">
+										{{ cobertura.descripcion }}
+									</li>
+									}
+								</ul>
+
+								@if (mostrarOpcionales(todoRiesgoSinFranquicia()!)) {
+								<ds-divider></ds-divider>
+								<p class="font-weight-bold my-sm">{{ t('subtitulo_opcionales') }}</p>
+
+								<!-- Coberturas opcionales contratadas -->
+								<ul class="ds-list mb-base ml-none">
+									@for (
+									cobertura of todoRiesgoSinFranquicia()?.coberturasOpcionales;
+									track cobertura.codigo
+									) {
+									@if (cobertura.contratada) {
+									<li class="mb-xs">
+										{{ cobertura.descripcion }}
+									</li>
+									}
+									}
+								</ul>
+								}
+							</ds-card-content>
+						</ds-card>
+						}
+					</ds-carousel-item>
+
+					<!-- Con franquicia -->
+					<ds-carousel-item name="con-franquicia" class="py-none px-xs">
+						@if (!!todoRiesgoConFranquicias()) {
+						<ds-card class="w-full card-color-white radius-lg" color="grey" fullheight clickable
+							[selected]="franquiciaSeleccionada().codigo === this.escenarioSeleccionado()"
+							[class.border-grey-light]="!(franquiciaSeleccionada().codigo === this.escenarioSeleccionado())"
+							[class.border-primary]="franquiciaSeleccionada().codigo === this.escenarioSeleccionado()"
+							(click)="clickEscenario(franquiciaSeleccionada())">
+							<!-- Descripción escenario -->
+							<ds-card-header>
+								<ds-card-title>
+									{{ franquiciaSeleccionada().descripcion }}
+								</ds-card-title>
+							</ds-card-header>
+
+							<!-- Contenido -->
+							<ds-card-content>
+								<!-- Precio -->
+								@if (!franquiciaSeleccionada().derogacion) {
+								<p class="font-weight-bold text-xl text-align-left">
+									{{ franquiciaSeleccionada().primaTotal | currency: 'EUR' : 'symbol' : '1.2-2' :
+									'es-ES' }}
+								</p>
+								}
+
+								<!-- Franquicias -->
+								<ds-select [required]="true" class="w-fit cursor-pointer mt-base"
+									[value]="franquiciaSeleccionada().codigo" (dsChange)="cambiarFranquicia($event)"
+									(click)="$event.stopPropagation()">
+									@for (franquicia of todoRiesgoConFranquicias(); track franquicia.codigo) {
+									<ds-select-option [value]="franquicia.codigo">
+										Franquicia: {{ franquicia.franquicia | currency: 'EUR' : 'symbol' : '1.0-0' :
+										'es-ES' }}
+									</ds-select-option>
+									}
+								</ds-select>
+
+								<!-- Coberturas incluidas -->
+								<ul class="unordered-list has-icon-check my-lg mx-none pl-md">
+									@for (
+									cobertura of franquiciaSeleccionada().coberturasObligatorias;
+									track cobertura.codigo
+									) {
+									<li class="mb-xs">
+										{{ cobertura.descripcion }}
+									</li>
+									}
+								</ul>
+
+								@if (mostrarOpcionales(franquiciaSeleccionada())) {
+								<ds-divider></ds-divider>
+								<p class="font-weight-bold my-sm">{{ t('subtitulo_opcionales') }}</p>
+
+								<!-- Coberturas opcionales contratadas -->
+								<ul class="ds-list mb-base ml-none">
+									@for (
+									cobertura of franquiciaSeleccionada().coberturasOpcionales;
+									track cobertura.codigo
+									) {
+									@if (cobertura.contratada) {
+									<li class="mb-xs">
+										{{ cobertura.descripcion }}
+									</li>
+									}
+									}
+								</ul>
+								}
+							</ds-card-content>
+						</ds-card>
+						}
+					</ds-carousel-item>
+					} @else {
+					<!-- Escenarios -->
+					@for (escenario of grupo.escenarios; track escenario.codigo) {
+					<ds-carousel-item [name]="'escenario-' + escenario.codigo" class="py-none px-xs">
+						<ds-card class="w-full card-color-white radius-lg" color="grey" fullheight clickable
+							[selected]="escenario.codigo === this.escenarioSeleccionado()"
+							[class.border-grey-light]="!(escenario.codigo === this.escenarioSeleccionado())"
+							[class.border-primary]="escenario.codigo === this.escenarioSeleccionado()"
+							(click)="clickEscenario(escenario)">
+							<!-- Descripción escenario -->
+							<ds-card-header>
+								<ds-card-title>
+									{{ escenario.descripcion }}
+								</ds-card-title>
+							</ds-card-header>
+
+							<!-- Contenido -->
+							<ds-card-content>
+								<!-- Precio -->
+								@if (!escenario.derogacion) {
+								<p class="font-weight-bold text-xl text-align-left">
+									{{ escenario.primaTotal | currency: 'EUR' : 'symbol' : '1.2-2' : 'es-ES' }}
+								</p>
+								}
+
+								<!-- Coberturas incluidas -->
+								<ul class="unordered-list has-icon-check my-lg mx-none pl-md">
+									@for (cobertura of escenario.coberturasObligatorias; track cobertura.codigo) {
+									<li class="mb-xs">
+										{{ cobertura.descripcion }}
+									</li>
+									}
+								</ul>
+
+								@if (mostrarOpcionales(escenario)) {
+								<ds-divider></ds-divider>
+								<p class="font-weight-bold my-sm">{{ t('subtitulo_opcionales') }}</p>
+
+								<!-- Coberturas opcionales contratadas -->
+								<ul class="ds-list mb-base ml-none">
+									@for (cobertura of escenario.coberturasOpcionales; track cobertura.codigo) {
+									@if (cobertura.contratada) {
+									<li class="mb-xs">
+										{{ cobertura.descripcion }}
+									</li>
+									}
+									}
+								</ul>
+								}
+							</ds-card-content>
+						</ds-card>
+					</ds-carousel-item>
+					}
+					}
+				</ds-carousel>
+			</ds-tab-panel>
+			}
+
+			<!-- Tabla comparativa -->
+			<ds-tab-panel [for]="COMPARATIVA_TAB_VALUE">
+				<ds-list class="mt-lg bg-white">
+					@for (escenario of listaEscenarios(); track escenario.codigo) {
+					<ds-item class="border-grey px-lg">
+						<ds-stack slot="content" direction="row" class="justify-content-space-between">
+							<ds-heading level="h4">
+								{{ escenario.descripcion +
+								(escenario.franquicia && escenario.franquicia > 0
+								? ': ' + (escenario.franquicia | currency: 'EUR' : 'symbol' : '1.0-0' : 'es-ES')
+								: '') }}
+							</ds-heading>
+
+							<ds-stack direction="row" class="justify-content-end gap-lg">
+								<p class="ds-text is-xl is-bold">
+									{{ escenario.primaTotal | currency: 'EUR' : 'symbol' : '1.2-2' : 'es-ES' }}
+								</p>
+
+								<ds-button color="secondary" class="border-primary radius"
+									(dsClick)="verModalidad(escenario)">
+									{{ t('boton_ir_modalidad') }}
+								</ds-button>
+							</ds-stack>
+						</ds-stack>
+					</ds-item>
+					}
+				</ds-list>
+			</ds-tab-panel>
+		</ds-tabs>
+		} @else {
+		<ds-snackbar color="danger" message="Listado de modalidades temporalmente no disponible. Por favor
+            inténtelo de nuevo más tarde."></ds-snackbar>
+		}
+	</section>
+</ds-card>

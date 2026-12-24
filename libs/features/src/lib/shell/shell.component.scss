@@ -1,0 +1,9 @@
+// Asegura visibilidad de botones flotantes en primas
+.shell-footer {
+	min-height: 1px;
+}
+
+// Evita que el footer flotante desborde el contenedor de la pagina
+.shell-sheet {
+	max-width: var(--ds-alias-container-width-default);
+}

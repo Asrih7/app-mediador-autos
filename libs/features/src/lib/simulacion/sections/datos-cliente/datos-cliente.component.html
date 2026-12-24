@@ -1,0 +1,59 @@
+<ds-card
+	*transloco="let t; prefix: 'features.simulacion.sections.datos_cliente'"
+	flat
+	color="grey"
+	libScrollOnRender
+	class="flex flex-direction-column w-full px-lg"
+>
+	<ds-heading level="h3">{{ t('titulo') }}</ds-heading>
+	<p class="text-sm text-hint mt-2xs">{{ t('descripcion') }}</p>
+
+	<div class="ds-grid is-multiline mt-2xs">
+		@if (!esEmpresa(state().documento)) {
+			<ds-datepicker
+				class="ds-col is-3 mobile:is-12"
+				[label]="t('label_fecha_nacimiento')"
+				[required]="true"
+				[value]="state().fechaNacimiento ?? ''"
+				(dsChange)="dataChange.emit({ fechaNacimiento: $event.detail ?? '' })"
+			></ds-datepicker>
+		}
+
+		@if (nationalities().length> 0) {
+			<ds-select
+				class="ds-col is-3 mobile:is-12"
+				[label]="t('label_nacionalidad')"
+				[required]="true"
+				[value]="state().pais ?? ''"
+				[placeholder]="t('placeholder_nacionalidad')"
+				[searchable]="true"
+				(dsChange)="dataChange.emit({ pais: $event.detail?.toString() })"
+			>
+				@for (option of nationalities(); track option.value) {
+					<ds-select-option [value]="option.value">
+						{{ option.label }}
+					</ds-select-option>
+				}
+			</ds-select>
+		} @else {
+			<ds-select
+				class="ds-col is-3 mobile:is-12"
+				[label]="t('label_nacionalidad')"
+				[required]="true"
+				[disabled]="true"
+				[placeholder]="t('placeholder_nacionalidad')"
+			></ds-select>
+		}
+
+		<ds-input
+			class="ds-col is-3 mobile:is-12"
+			[label]="t('label_codigo_postal')"
+			[required]="true"
+			[value]="state().direccion?.codigoPostal ?? ''"
+			[placeholder]="t('placeholder_codigo_postal')"
+			allowedKeyPress="[0-9]"
+			[maxLength]="7"
+			(dsInput)="inputDireccion($event.detail ?? '')"
+		></ds-input>
+	</div>
+</ds-card>

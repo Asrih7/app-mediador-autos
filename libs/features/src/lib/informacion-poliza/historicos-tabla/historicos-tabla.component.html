@@ -1,0 +1,83 @@
+<ng-container *transloco="let t; prefix: 'informacion_poliza.historicos'">
+	<ds-input
+		class="w-19rem max-w-full mb-md"
+		type="text"
+		label=""
+		[required]="false"
+		[attr.aria-label]="t('buscar')"
+		[placeholder]="t('buscar_placeholder')"
+		(dsInput)="busqueda.set($event.detail ?? '')"
+		(dsChange)="$event.stopPropagation()"
+	>
+		<ds-icon slot="start" [svg]="iconoBuscar" aria-hidden="true"></ds-icon>
+	</ds-input>
+
+	@if (historicosVisibles().length === 0) {
+		<p role="status">{{ t('sin_resultados') }}</p>
+	} @else {
+		<div class="overflow-x-auto">
+			<table class="ds-table is-wide is-striped" [attr.aria-label]="t('tabla_aria')">
+				<thead>
+					<tr>
+						@for (columna of columnas; track columna) {
+							@let direccion = orden()?.columna === columna ? orden()?.direccion : null;
+							<th scope="col" [attr.aria-sort]="direccion">
+								<ds-button
+									color="ghost"
+									size="sm"
+									[noWrap]="true"
+									[iconRight]="direccion === 'ascending' ? 'caret-up' : 'caret-down'"
+									(dsClick)="ordenar(columna)"
+								>
+									{{ t('columnas.' + columna) }}
+								</ds-button>
+							</th>
+						}
+						<th scope="col"></th>
+					</tr>
+				</thead>
+				<tbody>
+					@for (fila of historicosVisibles(); track fila.numero) {
+						<tr>
+							<td class="font-weight-bold">{{ fila.numero }}</td>
+							<td class="font-weight-bold">{{ fila.categoria }}</td>
+							<td>{{ fila.tipoModificacion }}</td>
+							<td>{{ fila.codigoUsuario }}</td>
+							<td>{{ fila.fechaGrabacion }}</td>
+							<td>{{ fila.fechaEfecto }}</td>
+							<td>
+								@if (fila.notificacion) {
+									<ds-tag color="yellow">{{ fila.notificacion }}</ds-tag>
+								}
+							</td>
+							<td class="is-narrow py-sm">
+								@let id = 'historico-' + fila.numero;
+								@let detalle = t('detalle', { numero: fila.numero });
+								<ds-button
+									[attr.data-popup]="id"
+									color="ghost"
+									size="sm"
+									[a11yLabel]="detalle"
+									a11yHaspopup="dialog"
+									[a11yControls]="id"
+								>
+									<ds-icon [svg]="iconoMenu" aria-hidden="true"></ds-icon>
+								</ds-button>
+								<ds-popup [id]="id" [label]="detalle" placement="bottom-end" [closable]="true">
+									<dl class="gap-xs" tabindex="0" [attr.aria-label]="detalle">
+										@for (campo of columnas; track campo) {
+											@if (fila[campo] !== '') {
+												<dt class="font-weight-bold">{{ t('columnas.' + campo) }}</dt>
+												<dd>{{ fila[campo] }}</dd>
+											}
+										}
+									</dl>
+								</ds-popup>
+							</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	}
+</ng-container>

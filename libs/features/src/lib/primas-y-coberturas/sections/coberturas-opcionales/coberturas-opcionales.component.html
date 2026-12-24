@@ -1,0 +1,53 @@
+<ds-card
+	flat
+	color="grey"
+	class="px-lg mb-lg"
+	*transloco="let t; prefix: 'features.primas.sections.coberturas_opcionales'"
+>
+	<section class="w-full flex flex-direction-column">
+		<ds-heading level="h3" class="mb-xs">
+			{{ t('titulo_seccion') }} - {{ descripcion() }}
+		</ds-heading>
+
+		@if (this.loadingCotizar()) {
+			<!-- Mensaje de carga -->
+			<div class="flex flex-direction-column align-items-center">
+				<ds-spinner class="my-md"></ds-spinner>
+			</div>
+		} @else if (this.coberturas().length> 0) {
+			<p class="ds-text has-space-bottom"> {{ t('subtitulo_seccion') }} </p>
+
+			<!-- Listado de coberturas opcionales -->
+			<ds-checkbox-group [vertical]="true">
+				@for (cobertura of this.coberturas(); track cobertura.codigo) {
+					<ds-checkbox
+						class="w-full"
+						[checked]="cobertura.contratada"
+						(dsChange)="seleccionCobertura(cobertura.codigo, $event)"
+					>
+						<ds-stack direction="row" class="justify-content-space-between">
+							<span>
+								{{ cobertura.descripcion }}
+							</span>
+							<span>
+								<!-- Ocultado temporalmente -->
+								<!-- @if(cobertura.prima> 0) {
+                        			<b>{{ cobertura.prima | currency:'EUR':'symbol':'1.0-0':'es-ES'}}</b>
+								} -->
+							</span>
+						</ds-stack>
+					</ds-checkbox>
+				}
+			</ds-checkbox-group>
+
+			<!-- Botón de recálculo -->
+			<div class="mt-lg w-6">
+				<ds-button color="secondary" wide (dsClick)="actualizarCoberturas()" [disabled]="!areDiffs()">
+					{{ t('recalcular') }}
+				</ds-button>
+			</div>
+		} @else {
+			<ds-snackbar color="danger" message="Sección temporalmente no disponible."></ds-snackbar>
+		}
+	</section>
+</ds-card>

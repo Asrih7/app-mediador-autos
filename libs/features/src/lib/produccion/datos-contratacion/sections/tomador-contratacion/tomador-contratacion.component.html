@@ -1,0 +1,96 @@
+<ng-container *transloco="let t; prefix: 'features.produccion.datos_contratacion.tomador'">
+	<div class="ds-grid is-multiline">
+		@if (esEmpresa()) {
+			<ds-input
+				class="ds-col is-12"
+				[label]="t('razon_social')"
+				[required]="true"
+				[value]="tomador().razonSocial ?? ''"
+				(dsInput)="onCliente('razonSocial', $event)"
+			></ds-input>
+		} @else {
+			<ds-select
+				class="ds-col is-3 mobile:is-12"
+				[label]="t('tratamiento')"
+				[required]="true"
+				[value]="tomador().tratamiento ?? ''"
+				[placeholder]="t('tratamiento_placeholder')"
+				(dsChange)="onTratamiento($event)"
+			>
+				@for (tratamiento of tratamientos(); track tratamiento.value) {
+					<ds-select-option [value]="tratamiento.value">{{
+						tratamiento.label
+					}}</ds-select-option>
+				}
+			</ds-select>
+
+			<ds-input
+				class="ds-col is-3 mobile:is-12"
+				[label]="t('nombre')"
+				[required]="true"
+				[value]="tomador().nombre ?? ''"
+				(dsInput)="onCliente('nombre', $event)"
+			></ds-input>
+
+			<ds-input
+				class="ds-col is-3 mobile:is-12"
+				[label]="t('primer_apellido')"
+				[required]="true"
+				[value]="tomador().primerApellido ?? ''"
+				(dsInput)="onCliente('primerApellido', $event)"
+			></ds-input>
+
+			<ds-input
+				class="ds-col is-3 mobile:is-12"
+				[label]="t('segundo_apellido')"
+				[required]="false"
+				[value]="tomador().segundoApellido ?? ''"
+				(dsInput)="onCliente('segundoApellido', $event)"
+			></ds-input>
+		}
+	</div>
+
+	<hr class="my-base" />
+
+	<ds-heading level="h5">{{ t('comunicaciones.titulo') }}</ds-heading>
+	<div class="ds-grid is-multiline">
+		<ds-input
+			class="ds-col is-4 mobile:is-12"
+			[label]="t('comunicaciones.email')"
+			[required]="true"
+			type="email"
+			[value]="tomador().correoElectronico ?? ''"
+			[placeholder]="t('comunicaciones.email_placeholder')"
+			(dsInput)="onEmail($event)"
+			[invalid]="emailInvalido()"
+			[invalidText]="t('comunicaciones.email_invalido')"
+		></ds-input>
+
+		<ds-phone-input
+			class="ds-col is-4 mobile:is-12"
+			[label]="t('comunicaciones.telefono')"
+			[required]="true"
+			[country]="paisTelefono() ?? 'ES'"
+			[value]="tomador().telefono?.internationalNumber || null"
+			[placeholder]="t('comunicaciones.telefono_placeholder')"
+			[invalid]="telefonoInvalido()"
+			[invalidText]="telefonoInvalido() ? t('comunicaciones.telefono_invalido') : ''"
+			(dsInput)="onTelefonoChange($event)"
+			(dsChange)="onTelefonoChange($event)"
+			(dsCountryChange)="onPaisTelefonoChange($event)"
+		></ds-phone-input>
+
+		<ds-select
+			class="ds-col is-4 mobile:is-12"
+			[label]="t('comunicaciones.idioma')"
+			[required]="true"
+			[value]="tomador().idioma ?? ''"
+			[placeholder]="t('comunicaciones.idioma_placeholder')"
+			(dsChange)="onIdioma($event)"
+		>
+			@for (idioma of idiomas(); track idioma.value) {
+				<ds-select-option [value]="idioma.value">{{ idioma.label }}</ds-select-option>
+			}
+		</ds-select>
+	</div>
+</ng-container>

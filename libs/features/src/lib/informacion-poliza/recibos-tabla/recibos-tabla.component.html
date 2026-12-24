@@ -1,0 +1,90 @@
+<ng-container *transloco="let t; prefix: 'informacion_poliza.recibos'">
+	<ds-input
+		class="w-20rem max-w-full mb-lg"
+		type="text"
+		label=""
+		[placeholder]="t('buscar')"
+		[attr.aria-label]="t('buscar')"
+		(dsInput)="onBuscar($event)"
+	>
+		<ds-icon slot="start" [svg]="iconoBuscar" aria-hidden="true"></ds-icon>
+	</ds-input>
+
+	<div class="overflow-x-auto">
+		<table class="ds-table is-wide is-striped" [attr.aria-label]="t('tabla_aria')">
+			<thead>
+				<tr>
+					@for (columna of columnas; track columna) {
+						<th scope="col" [attr.aria-sort]="ordenAria(columna)">
+							<ds-button
+								color="ghost"
+								size="sm"
+								[noWrap]="true"
+								[iconRight]="iconoOrden(columna)"
+								(dsClick)="ordenar(columna)"
+							>
+								{{ t('columnas.' + columna) }}
+							</ds-button>
+						</th>
+					}
+					<th scope="col"></th>
+				</tr>
+			</thead>
+			<tbody>
+				@for (recibo of recibosPagina(); track recibo.numero) {
+					<tr>
+						<td>{{ recibo.numero }}</td>
+						<td>{{ formatearImporte(recibo.importe) }}</td>
+						<td>
+							<ds-tag [color]="coloresEstado[recibo.estado]">{{ t('estados.' + recibo.estado) }}</ds-tag>
+						</td>
+						<td>{{ recibo.fechaEfecto }}</td>
+						<td>{{ recibo.fechaVencimiento }}</td>
+						<td>{{ t('formas_cobro.' + recibo.formaCobro) }}</td>
+						<td class="is-narrow">
+							<ds-button
+								data-popup="recibos-acciones"
+								color="ghost"
+								size="sm"
+								[a11yLabel]="t('acciones.aria')"
+								a11yHaspopup="dialog"
+								a11yControls="recibos-acciones"
+							>
+								<ds-icon [svg]="iconoMenu" aria-hidden="true"></ds-icon>
+							</ds-button>
+						</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+
+	<div class="flex align-items-center mt-lg">
+		<span class="flex-1">{{ t('resultados', { total: totalResultados() }) }}</span>
+		@if (totalPaginas() > 1) {
+			<ds-pagination
+				[pageRange]="3"
+				[totalPages]="totalPaginas()"
+				[value]="pagina()"
+				(dsChange)="onCambiarPagina($event)"
+			></ds-pagination>
+		}
+		<!-- Espaciador con el mismo peso que el contador para centrar la paginacion -->
+		<span class="flex-1" aria-hidden="true"></span>
+	</div>
+
+	@if (totalResultados() === 0) {
+		<p role="status">{{ t('sin_resultados') }}</p>
+	}
+
+	<ds-popup id="recibos-acciones" placement="bottom-end" class="menu-acciones" [closable]="true">
+		<ds-list>
+			<ds-item variant="button" [label]="t('acciones.consulta')">
+				<ds-icon slot="icon" [svg]="iconoConsulta" size="sm" aria-hidden="true"></ds-icon>
+			</ds-item>
+			<ds-item variant="button" [label]="t('acciones.descarga')">
+				<ds-icon slot="icon" [svg]="iconoDescarga" size="sm" aria-hidden="true"></ds-icon>
+			</ds-item>
+		</ds-list>
+	</ds-popup>
+</ng-container>

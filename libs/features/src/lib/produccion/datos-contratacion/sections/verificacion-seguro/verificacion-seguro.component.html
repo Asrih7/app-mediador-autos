@@ -1,0 +1,61 @@
+<lib-card-accordion
+	*transloco="let t; prefix: 'features.produccion.datos_contratacion.seguro'"
+	[title]="t('titulo')"
+	[icon]="iconoSeguro"
+	[isActive]="true"
+	[collapsible]="false"
+>
+	<div class="p-base">
+		<div class="ds-grid is-multiline">
+			<ds-select
+				class="ds-col is-6 mobile:is-12"
+				[label]="t('compania')"
+				[required]="true"
+				[value]="aseguradoraBorrador()"
+				[placeholder]="t('compania_placeholder')"
+				[searchable]="true"
+				(dsChange)="onAseguradoraChange($event)"
+			>
+				@for (aseguradora of aseguradoras(); track aseguradora.value) {
+					<ds-select-option [value]="aseguradora.value">{{
+						aseguradora.label
+					}}</ds-select-option>
+				}
+			</ds-select>
+
+			<ds-input
+				class="ds-col is-6 mobile:is-12"
+				[label]="t('digitos_poliza')"
+				[required]="true"
+				[value]="digitosBorrador()"
+				[placeholder]="t('digitos_placeholder')"
+				[maxLength]="5"
+				allowedKeyPress="[0-9]"
+				(dsInput)="onDigitosInput($event)"
+			></ds-input>
+		</div>
+
+		<p class="flex flex-direction-row align-items-center gap-xs text-sm mt-sm">
+			<ds-icon color="info" size="sm" [svg]="iconoInfo" aria-hidden="true"></ds-icon>
+			<span>{{ t('ayuda') }}</span>
+		</p>
+
+		<ds-button color="secondary" [disabled]="!puedeConfirmar()" [loading]="verificando()" (dsClick)="onConfirmar()">{{
+			t('confirmar')
+		}}</ds-button>
+
+		@switch (verificacion().estado) {
+			@case ('COINCIDE') {
+				<ds-notification color="success" class="mt-base">{{ t('coincide') }}</ds-notification>
+			}
+			@case ('NO_COINCIDE') {
+				<ds-notification color="warning" class="mt-base">{{
+					t('no_coincide', { campos: camposDiferentes() })
+				}}</ds-notification>
+			}
+			@case ('ERROR') {
+				<ds-notification color="danger" class="mt-base">{{ t('error_generico') }}</ds-notification>
+			}
+		}
+	</div>
+</lib-card-accordion>

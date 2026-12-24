@@ -1,0 +1,63 @@
+<ng-container *transloco="let t; prefix: 'informacion_poliza.siniestros'">
+	<ds-input
+		class="w-14rem max-w-full mb-lg"
+		type="text"
+		label=""
+		[attr.aria-label]="t('buscar')"
+		[required]="false"
+		[placeholder]="t('buscar_placeholder')"
+		(dsInput)="onBuscar($event)"
+		(dsChange)="$event.stopPropagation()"
+	>
+		<ds-icon slot="start" [svg]="iconoBuscar" aria-hidden="true"></ds-icon>
+	</ds-input>
+
+	@if (siniestrosOrdenados().length === 0) {
+		<p role="status">{{ t('sin_resultados') }}</p>
+	} @else {
+		<div class="overflow-x-auto">
+			<table class="ds-table is-wide is-striped" [attr.aria-label]="t('ariaLabel')">
+				<thead>
+					<tr>
+						@for (columna of columnas; track columna.id) {
+							<th scope="col" [attr.aria-sort]="ordenAria(columna.id)">
+								<ds-button
+									color="ghost"
+									size="sm"
+									[noWrap]="true"
+									[iconRight]="columnaOrden() === columna.id && direccionOrden() === 'asc' ? 'caret-up' : 'caret-down'"
+									(dsClick)="ordenar(columna.id)"
+								>
+									{{ t('columnas.' + columna.clave) }}
+								</ds-button>
+							</th>
+						}
+					</tr>
+				</thead>
+				<tbody>
+					@for (siniestro of siniestrosVisibles(); track siniestro.expediente) {
+						<tr>
+							<td>
+								<span class="font-weight-bold text-decoration-underline">{{ siniestro.expediente }}</span>
+							</td>
+							<td>{{ siniestro.fechaOcurrencia }}</td>
+							<td>{{ siniestro.fechaApertura }}</td>
+							<td>{{ siniestro.fechaCierre }}</td>
+							<td>{{ siniestro.garantiaAfectada }}</td>
+						</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+
+		@if (totalPaginas() > 1) {
+			<ds-pagination
+				[pageRange]="3"
+				[totalPages]="totalPaginas()"
+				[value]="pagina()"
+				(dsChange)="onCambiarPagina($event)"
+				class="my-lg"
+			></ds-pagination>
+		}
+	}
+</ng-container>

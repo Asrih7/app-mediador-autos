@@ -1,0 +1,18 @@
+<ng-container *transloco="let t; prefix: 'features.cliente.sections'">
+	<ds-modal-header class="mb-base">
+        <div class="mb-base">
+            {{ t('busqueda_cliente.aviso_no_encontrado_titulo') }}
+        </div>
+	</ds-modal-header>
+	<ds-modal-body>
+		<p>{{ t('busqueda_cliente.aviso_no_encontrado_desc') }}</p>
+		<ds-button-group align="right" reverse="true" class="mt-md">
+			<ds-button color="link" (click)="closeModal('RETRY')">
+				{{ t('busqueda_cliente.boton_buscar_nuevo') }}
+			</ds-button>
+			<ds-button color="primary" (click)="closeModal('MANUAL')">
+				{{ t('busqueda_cliente.boton_completa_datos') }}
+			</ds-button>
+		</ds-button-group>
+	</ds-modal-body>
+</ng-container>

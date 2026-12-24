@@ -1,0 +1,17 @@
+:host {
+	display: block;
+	width: 100%;
+}
+
+.confirmation-card {
+	border: var(--ds-alias-border-width-base) solid var(--card-color-border);
+}
+
+.confirmation-banner {
+	--ds-notification-success-color-background: var(--ds-alias-surface-green-lighter);
+}
+
+.confirmation-status-icon {
+	width: var(--ds-alias-space-gap-lg);
+	height: var(--ds-alias-space-gap-lg);
+}

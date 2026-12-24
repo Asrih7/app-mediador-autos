@@ -1,0 +1,56 @@
+<ng-template #contenido><ng-content></ng-content></ng-template>
+
+<ng-template #acciones>
+	@if (showEditButton()) {
+		<ds-button
+			color="ghost"
+			icon="edit"
+			size="sm"
+			[noWrap]="true"
+			class="mr-xs"
+			(click)="onEditClick($event, false)"
+		>
+			{{ editLabel() }}
+		</ds-button>
+		@if (secondaryEditLabel()) {
+			<ds-button
+				color="ghost"
+				icon="edit"
+				size="sm"
+				[noWrap]="true"
+				class="mr-xs"
+				(click)="onEditClick($event, true)"
+			>
+				{{ secondaryEditLabel() }}
+			</ds-button>
+		}
+	}
+</ng-template>
+
+@if (collapsible()) {
+	<ds-accordion [open]="isActive()" marker="plus-minus" markerPosition="right" class="w-full mt-sm border radius">
+		<div slot="summary" class="flex flex-direction-row align-items-center gap-sm w-full">
+			@if (icon()) {
+				<ds-icon [svg]="icon()" size="lg" aria-hidden="true"></ds-icon>
+			}
+			<ds-heading level="h4" class="m-none flex-1">{{ title() }}</ds-heading>
+			<ng-container *ngTemplateOutlet="acciones"></ng-container>
+		</div>
+
+		<div slot="content">
+			<ng-container *ngTemplateOutlet="contenido"></ng-container>
+		</div>
+	</ds-accordion>
+} @else {
+	<section class="w-full mt-sm border radius">
+		<header class="flex flex-direction-row align-items-center gap-sm p-sm bg-purple-light radius">
+			@if (icon()) {
+				<ds-icon [svg]="icon()" size="lg" aria-hidden="true"></ds-icon>
+			}
+			<ds-heading level="h4" class="m-none flex-1">{{ title() }}</ds-heading>
+			<ng-container *ngTemplateOutlet="acciones"></ng-container>
+		</header>
+
+		<ng-container *ngTemplateOutlet="contenido"></ng-container>
+	</section>
+}

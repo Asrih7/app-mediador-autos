@@ -1,0 +1,117 @@
+<ng-container *transloco="let t; prefix: 'features.produccion.resumen.formulario'">
+	<form [formGroup]="form()" class="flex flex-direction-column gap-base mt-base">
+		<!-- SECCIÓN: COMUNICACIONES -->
+		<ds-card flat color="grey-light" class="w-full">
+			<ds-card-content>
+				<ds-heading level="h4">{{ t('comunicaciones.titulo') }}</ds-heading>
+				<div class="w-full mt-sm">
+					<ds-checkbox formControlName="recibirDomicilio">
+						{{ t('comunicaciones.recibirDomicilio') }}
+					</ds-checkbox>
+				</div>
+			</ds-card-content>
+		</ds-card>
+
+		<!-- SECCIÓN: MÉTODO DE PAGO -->
+		<ds-card flat color="dashed" class="w-full mt-sm">
+			<ds-card-content>
+				<!-- Domiciliación -->
+				<ds-heading level="h4" space="bottom">{{ t('pago.titulo') }}</ds-heading>
+
+				<ds-radio-group [required]="true"
+					formControlName="metodoPago"
+					tile
+					hideTrigger
+					[attr.aria-label]="t('pago.titulo')"
+					class="opciones-metodo-pago w-full mb-base"
+				>
+					@for (opcion of opcionesResto(); track opcion.codigo) {
+						<ds-radio [value]="opcion.codigo" tile-color="purple" class="flex-1 bg-white">
+							<ds-stack class="flex-direction-row justify-content-center">
+								<ds-icon [svg]="opcion.icono" size="md" aria-hidden="true"></ds-icon>
+								<ds-content class="flex-initial align-self-center">
+									<ds-label>{{ opcion.descripcion }}</ds-label>
+								</ds-content>
+							</ds-stack>
+						</ds-radio>
+					}
+				</ds-radio-group>
+
+				@if (restoDomiciliado()) {
+					<div class="ds-grid is-multiline m-none">
+						<!-- IBAN -->
+						<ds-input
+							class="ds-col p-xs m-none is-3 mobile:is-12"
+							[label]="t('pago.camposIban.iban')"
+							[required]="restoDomiciliado()"
+							formControlName="iban"
+							[placeholder]="t('pago.camposIban.ibanPlaceholder')"
+						></ds-input>
+
+						<!-- Nombre -->
+						<ds-input
+							class="ds-col p-xs m-none is-3 mobile:is-12"
+							[label]="t('pago.camposIban.titular')"
+							[required]="restoDomiciliado()"
+							formControlName="titularNombre"
+							[placeholder]="t('pago.camposIban.titularPlaceholder')"
+						></ds-input>
+
+						<!-- Primer apellido -->
+						<ds-input
+							class="ds-col p-xs m-none is-3 mobile:is-12"
+							[label]="t('pago.camposIban.apellido1')"
+							[required]="restoDomiciliado()"
+							formControlName="titularPrimerApellido"
+							[placeholder]="t('pago.camposIban.apellidoPlaceholder')"
+						></ds-input>
+
+						<!-- Segundo apellido -->
+						<ds-input
+							class="ds-col p-xs m-none is-3 mobile:is-12"
+							[label]="t('pago.camposIban.apellido2')"
+							[required]="restoDomiciliado()"
+							formControlName="titularSegundoApellido"
+							[placeholder]="t('pago.camposIban.apellidoPlaceholder')"
+						></ds-input>
+					</div>
+				
+
+				@if(opcionesPrimerPago().length > 0) {
+				<div class="w-full mb-base">
+					<ds-checkbox formControlName="primerPagoDiferente">{{ t('pago.primerPagoDiferente') }}</ds-checkbox>
+				</div>
+
+					@if (primerPagoDiferente()) {
+					<!-- Primer pago -->
+					<ds-heading level="h4" space="bottom">{{ t('pago.tituloPrimerPago') }}</ds-heading>
+					<ds-radio-group
+						formControlName="metodoPrimerPago"
+						tile
+						hideTrigger
+						[attr.aria-label]="t('pago.tituloPrimerPago')"
+						class="opciones-metodo-pago w-6 mb-sm"
+					>
+						@for (opcion of opcionesPrimerPago(); track opcion.codigo) {
+							<ds-radio [value]="opcion.codigo" tile-color="purple" class="flex-1 bg-white">
+								<ds-stack class="flex-direction-row justify-content-center">
+									<ds-icon [svg]="opcion.icono" size="md" aria-hidden="true"></ds-icon>
+									<ds-content class="flex-initial align-self-center">
+										<ds-label>{{ opcion.descripcion }}</ds-label>
+									</ds-content>
+								</ds-stack>
+							</ds-radio>
+						}
+					</ds-radio-group>
+					}
+				}
+				
+				}
+
+				<div class="w-full mt-base">
+					<ds-checkbox formControlName="aceptaTerminos">{{ t('pago.terminos') }}</ds-checkbox>
+				</div>
+			</ds-card-content>
+		</ds-card>
+	</form>
+</ng-container>

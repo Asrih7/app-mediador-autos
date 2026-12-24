@@ -1,0 +1,29 @@
+<ds-card *transloco="let t; prefix: 'features.cliente.sections'" class="mt-base w-full px-lg" flat libScrollOnRender>
+	<ds-card-content>
+		<ds-heading level="h3">{{ t('busqueda_cliente.buscar_cliente_titulo') }}</ds-heading>
+		<div class="w-7 flex flex-direction-column tablet:flex-direction-row align-items-center gap-base mt-base">
+			<ds-input
+				class="flex-1"
+				type="text"
+				[label]="t('busqueda_cliente.label_documento')"
+				[required]="true"
+				[value]="inputValue() || null"
+				[invalid]="!!errorMsg()"
+				[invalidText]="errorMsg() ? t(errorMsg()!) : ''"
+				[placeholder]="t('busqueda_cliente.placeholder_documento')"
+				(dsInput)="onInput($event.detail)"
+				(dsKeyPress)="onKeyPress($event)"
+			>
+			</ds-input>
+
+			<ds-button
+				color="primary"
+				[loading]="isSearching()"
+				[disabled]="!inputValue()"
+				(click)="searchClient.emit(inputValue())"
+			>
+				{{ t('busqueda_cliente.boton_buscar') }}
+			</ds-button>
+		</div>
+	</ds-card-content>
+</ds-card>

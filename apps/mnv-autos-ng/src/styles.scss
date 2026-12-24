@@ -1,0 +1,22 @@
+// Resets CSS for all browser
+@use '@helvetia-design/tokens/css/base';
+
+// Design system (self-hosts the fonts from @helvetia-design/assets)
+@use '@helvetia-design/styles/css/design-system.local';
+
+// CSS utilities classes
+@use '@helvetia-design/styles/css/utilities';
+
+// Capa semantica de la app (roles -> tokens Helvetia) y overrides globales de componentes DS
+@use 'semantic-tokens';
+@use 'ds-overrides';
+
+html {
+	font-size: 14px;
+	font-family: var(--ds-alias-text-family-text);
+	background-color: var(--ds-alias-surface-white);
+}
+
+body {
+	margin: 0px;
+}

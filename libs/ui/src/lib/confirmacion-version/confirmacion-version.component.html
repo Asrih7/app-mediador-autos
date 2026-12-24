@@ -1,0 +1,213 @@
+<ds-card
+	flat
+	class="w-full px-lg"
+	*transloco="let t; prefix: 'features.vehiculos.sections.confirmacion_version'"
+>
+	<div>
+		<ds-heading level="h3">
+			{{ t('titulo_seccion') }}
+		</ds-heading>
+	</div>
+
+	<div class="ds-grid flex flex-wrap align-items-end mt-2xs">
+		<div class="ds-col mobile:is-full tablet:is-6 desktop:is-6">
+			<p class="text-sm mb-none font-weight-bold">
+				{{ t('label_marca_modelo') }}
+			</p>
+			<p class="text-base mt-none font-weight-bold">
+				{{ marcaYModelo() }}
+			</p>
+		</div>
+		<div class="ds-col mobile:is-full tablet:is-6 desktop:is-6 flex justify-content-end">
+			<ds-input
+				class="w-full"
+				[required]="false"
+				[value]="filtroGlobal()"
+				[disabled]="cargandoVersiones()"
+				(dsInput)="onSearchInput($event)"
+				[placeholder]="t('placeholder_buscar_version')"
+			>
+				<ds-icon slot="start" name="search"></ds-icon>
+			</ds-input>
+		</div>
+	</div>
+
+	<div class="w-full mb-base">
+		<div class="ds-grid flex flex-wrap mobile:gap-none align-items-center">
+			<div class="ds-col p-sm mobile:is-half tablet:is-2 desktop:is-2">
+				<ds-select
+					[required]="false"
+					[value]="filtroAnio()"
+					[disabled]="cargandoVersiones()"
+					(dsChange)="onFiltroChanged('anio', $event)"
+					[placeholder]="t('filtros.anio_fabricacion')"
+				>
+					<ds-select-option value="RESET_CLEAR">{{ t('filtros.opcion_todos') }}</ds-select-option>
+					@for (opt of opcionesAnio(); track opt.value) {
+						<ds-select-option [value]="opt.value">
+							{{ opt.label }}
+						</ds-select-option>
+					}
+				</ds-select>
+			</div>
+
+			<div class="ds-col p-xs mobile:is-half tablet:is-2 desktop:is-2">
+				<ds-select
+					[required]="false"
+					[value]="filtroPuertas()"
+					[disabled]="cargandoVersiones()"
+					(dsChange)="onFiltroChanged('numeroPuertas', $event)"
+					[placeholder]="t('filtros.puertas')"
+				>
+					<ds-select-option value="RESET_CLEAR">{{ t('filtros.opcion_todas') }}</ds-select-option>
+					@for (opt of opcionesPuertas(); track opt.value) {
+						<ds-select-option [value]="opt.value">
+							{{ opt.label }}
+						</ds-select-option>
+					}
+				</ds-select>
+			</div>
+
+			<div class="ds-col p-xs mobile:is-half tablet:is-2 desktop:is-2">
+				<ds-select
+					[required]="false"
+					[value]="filtroCombustible()"
+					[disabled]="cargandoVersiones()"
+					(dsChange)="onFiltroChanged('combustible', $event)"
+					[placeholder]="t('filtros.gasolina')"
+				>
+					<ds-select-option value="RESET_CLEAR">{{ t('filtros.opcion_todos') }}</ds-select-option>
+					@for (opt of opcionesCombustible(); track opt.value) {
+						<ds-select-option [value]="opt.value">
+							{{ opt.label }}
+						</ds-select-option>
+					}
+				</ds-select>
+			</div>
+
+			<div class="ds-col p-xs mobile:is-half tablet:is-2 desktop:is-2">
+				<ds-select
+					[required]="false"
+					[value]="filtroVersionTipo()"
+					[disabled]="cargandoVersiones()"
+					(dsChange)="onFiltroChanged('versionTipo', $event)"
+					[placeholder]="t('filtros.version')"
+				>
+					<ds-select-option value="RESET_CLEAR">{{ t('filtros.opcion_todas') }}</ds-select-option>
+					@for (opt of opcionesVersionTipo(); track opt.value) {
+						<ds-select-option [value]="opt.value">
+							{{ opt.label }}
+						</ds-select-option>
+					}
+				</ds-select>
+			</div>
+
+			<div class="ds-col p-xs mobile:is-half tablet:is-2 desktop:is-2">
+				<ds-select
+					[required]="false"
+					[value]="filtroCilindrada()"
+					[disabled]="cargandoVersiones()"
+					(dsChange)="onFiltroChanged('cilindradaCc', $event)"
+					[placeholder]="t('filtros.cilindradas')"
+				>
+					<ds-select-option value="RESET_CLEAR">{{ t('filtros.opcion_todas') }}</ds-select-option>
+					@for (opt of opcionesCilindrada(); track opt.value) {
+						<ds-select-option [value]="opt.value">
+							{{ opt.label }}
+						</ds-select-option>
+					}
+				</ds-select>
+			</div>
+
+			<div class="ds-col p-xs mobile:is-half tablet:is-2 desktop:is-2">
+				<ds-select
+					[required]="false"
+					[value]="filtroPotencia()"
+					[disabled]="cargandoVersiones()"
+					(dsChange)="onFiltroChanged('potenciaCv', $event)"
+					[placeholder]="t('filtros.potencia')"
+				>
+					<ds-select-option value="RESET_CLEAR">{{ t('filtros.opcion_todas') }}</ds-select-option>
+					@for (opt of opcionesPotencia(); track opt.value) {
+						<ds-select-option [value]="opt.value">
+							{{ opt.label }}
+						</ds-select-option>
+					}
+				</ds-select>
+			</div>
+		</div>
+	</div>
+
+	<div class="w-full mb-base">
+		@if (cargandoVersiones()) {
+			<div class="py-lg text-align-center flex flex-direction-column align-items-center">
+				<ds-spinner class="mb-sm"></ds-spinner>
+			</div>
+		} @else {
+			<ds-radio-group
+				[required]="true"
+				tile
+				hideTrigger
+				[value]="versionSeleccionadaId()"
+				(dsChange)="onTileSelected($event)"
+				class="gap-none"
+			>
+				@for (version of versionesPaginadas(); track version.id) {
+					<ds-radio [value]="version.id" class="w-full block">
+						<ds-stack direction="row">
+							<ds-content>
+								<div class="flex justify-content-space-between align-items-center w-full">
+									<div class="flex flex-direction-column text-align-left align-items-start">
+										<ds-label size="lg">{{ version.nombre }}</ds-label>
+										<span class="text-sm mt-xs">
+											{{ version.combustible }} &nbsp;&bull;&nbsp; {{ version.cilindradaCc }} cc &nbsp;&bull;&nbsp;
+											{{ version.potenciaCv }} &nbsp;&bull;&nbsp; {{ version.numeroPuertas }} numeroPuertas
+											&nbsp;&bull;&nbsp;
+											{{ version.anioLanzamiento }}
+										</span>
+									</div>
+
+									@if (versionSeleccionadaId() === version.id) {
+										<div class="flex align-items-center pr-base">
+											<ds-icon name="check"></ds-icon>
+										</div>
+									}
+								</div>
+							</ds-content>
+						</ds-stack>
+					</ds-radio>
+				} @empty {
+					<div class="py-base text-align-center flex flex-direction-column align-items-center">
+						<ds-icon name="info-circle" size="xl" class="mb-sm"></ds-icon>
+					</div>
+				}
+			</ds-radio-group>
+		}
+	</div>
+
+	@if (totalPages() > 1) {
+		<ds-pagination
+			[pageRange]="3"
+			[totalPages]="totalPages()"
+			[value]="currentPage()"
+			(dsChange)="onPageChange($event)"
+			size="sm"
+			class=""
+		></ds-pagination>
+	}
+
+	<div class="flex flex-wrap gap-base align-items-center justify-content-start w-full">
+		<ds-button
+			color="primary"
+			[disabled]="botonDeshabilitado()"
+			[loading]="cargandoVersiones()"
+			[wide]="this.breakpoints.mobile()"
+			(click)="confirmarVersion()"
+		>
+			{{ t('botones.confirmar_version') }}
+		</ds-button>
+
+		<!-- PENDIENTE DE QUÉ HACER CON ESTO -->
+		<!-- <ds-button [wide]="this.breakpoints.mobile()" color="link">{{ t('botones.no_encuentro_version') }}</ds-button> -->
+	</div>
+</ds-card>

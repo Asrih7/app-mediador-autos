@@ -1,0 +1,155 @@
+@if (!hideDatosTomador()) {
+	<ds-card *transloco="let t; prefix: translationPrefix()" class="mt-base w-full px-lg" flat libScrollOnRender>
+		<ds-card-content class="flex flex-direction-column">
+			<ds-heading level="h3">{{ t('datos_personales.titulo_bloque') }}</ds-heading>
+			<p class="text-sm text-hint">{{ t('datos_personales.descripcion_bloque') }}</p>
+
+			<div class="ds-grid is-multiline">
+				@if (esEmpresa(state().tipoDocumento)) {
+					<!-- Razón social -->
+					<ds-input
+						class="ds-col is-12 m-none"
+						[label]="t('datos_personales.label_razon_social')"
+						[required]="false"
+						[value]="state().razonSocial || ''"
+						(dsInput)="dataChange.emit({ razonSocial: $event.detail })"
+						[placeholder]="t('datos_personales.placeholder_razon_social')"
+					></ds-input>
+				} @else if (!(isSavingProject() && areNamesComplete())) {
+					<!-- Nombre -->
+					<ds-input
+						class="ds-col is-3 m-none"
+						[label]="t('datos_personales.label_nombre')"
+						[required]="false"
+						[value]="state().nombre || ''"
+						(dsInput)="dataChange.emit({ nombre: $event.detail })"
+					></ds-input>
+
+					<!-- Primer apellido -->
+					<ds-input
+						class="ds-col is-3 m-none"
+						[label]="t('datos_personales.label_primer_apellido')"
+						[required]="false"
+						[value]="state().primerApellido || ''"
+						(dsInput)="dataChange.emit({ primerApellido: $event.detail })"
+					></ds-input>
+
+					<!-- Segundo apellido -->
+					<ds-input
+						class="ds-col is-3 m-none"
+						[label]="t('datos_personales.label_segundo_apellido')"
+						[required]="false"
+						[value]="state().segundoApellido || ''"
+						(dsInput)="dataChange.emit({ segundoApellido: $event.detail })"
+					></ds-input>
+				}
+
+				@if (!esEmpresa(state().tipoDocumento) && !isSavingProject()) {
+					<!-- Fecha de nacimiento -->
+					<ds-datepicker
+						class="ds-col is-3 m-none"
+						[label]="t('datos_personales.label_fecha_nacimiento')"
+						[required]="true"
+						[value]="state().fechaNacimiento || ''"
+						(dsChange)="dataChange.emit({ fechaNacimiento: $event.detail })"
+						[placeholder]="t('datos_personales.placeholder_fecha')"
+					></ds-datepicker>
+				}
+
+				@if (!isSavingProject()) {
+					<!-- Tipo de documento -->
+					@if (documentTypes().length > 0) {
+						<ds-select
+							class="ds-col is-3 m-none"
+							[label]="t('datos_personales.label_tipo_documento')"
+							[required]="true"
+							[disabled]="true"
+							[value]="state().tipoDocumento"
+							(dsChange)="onTipoDocumentoChange($event)"
+							[placeholder]="t('datos_personales.placeholder_select_documento')"
+						>
+							@for (option of documentTypes(); track option.value) {
+								<ds-select-option [value]="option.value">
+									{{ option.label }}
+								</ds-select-option>
+							}
+						</ds-select>
+					} @else {
+						<ds-select
+							class="ds-col is-3 m-none"
+							[label]="t('datos_personales.label_tipo_documento')"
+							[required]="true"
+							[disabled]="true"
+							[placeholder]="t('datos_personales.placeholder_cargando_documentos')"
+						></ds-select>
+					}
+
+					<!-- Número de documento -->
+					<ds-input
+						class="ds-col is-3 m-none"
+						[label]="t('datos_personales.label_numero_documento')"
+						[required]="true"
+						[disabled]="true"
+						[value]="state().numeroDocumento || ''"
+						(dsInput)="dataChange.emit({ numeroDocumento: $event.detail })"
+					></ds-input>
+				}
+
+				@if (showNationality()) {
+					@if (nationalities().length > 0) {
+						<ds-select
+							class="ds-col is-3 m-none"
+							[label]="t('datos_personales.label_nacionalidad')"
+							[required]="state().tipoDocumento === 'NIE'"
+							[disabled]="state().tipoDocumento === 'NIF' || nationalitiesLoading()"
+							[value]="state().nacionalidad || ''"
+							(dsChange)="dataChange.emit({ nacionalidad: $safeNavigationMigration($event.detail?.toString()) })"
+							[placeholder]="t('datos_personales.placeholder_select_nacionalidad')"
+							[searchable]="true"
+						>
+							@for (option of nationalities(); track option.value) {
+								<ds-select-option [value]="option.value">
+									{{ option.label }}
+								</ds-select-option>
+							}
+						</ds-select>
+					} @else if (state().tipoDocumento === 'NIF') {
+						<ds-input
+							class="ds-col is-3 m-none"
+							[label]="t('datos_personales.label_nacionalidad')"
+							[required]="false"
+							[disabled]="true"
+							[value]="t('datos_personales.default_country_spain')"
+						></ds-input>
+					} @else {
+						<ds-select
+							class="ds-col is-3 m-none"
+							[label]="t('datos_personales.label_nacionalidad')"
+							[required]="state().tipoDocumento === 'NIE'"
+							[disabled]="true"
+							[placeholder]="
+								nationalitiesLoading()
+									? t('datos_personales.placeholder_cargando_nacionalidades')
+									: t('datos_personales.placeholder_select_nacionalidad')
+							"
+						></ds-select>
+					}
+				}
+				@if (nationalitiesError() && state().tipoDocumento === 'NIE') {
+					<div class="ds-col is-12">
+						<ds-notification
+							[heading]="'features.cliente.validacion.error_title' | transloco"
+							color="outline-red"
+							noIcon
+							role="alert"
+							>{{ t('datos_personales.error_nacionalidades') }}</ds-notification
+						>
+						<ds-button color="primary" size="sm" (click)="retryNationalities.emit()">
+							{{ t('datos_personales.reintentar_nacionalidades') }}
+						</ds-button>
+					</div>
+				}
+			</div>
+		</ds-card-content>
+	</ds-card>
+}

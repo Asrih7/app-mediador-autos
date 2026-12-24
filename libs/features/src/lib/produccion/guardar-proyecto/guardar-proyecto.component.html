@@ -1,0 +1,79 @@
+<div class="flex flex-direction-column gap-base w-full max-w-screen" *transloco="let t">
+	@if (store.savedQuote(); as quote) {
+		@if (store.savedAt(); as fechaGuardado) {
+			<lib-proyecto-guardado
+				[numeroCotizacion]="quote.numeroCotizacion"
+				[cliente]="nombreCliente()"
+				[fechaGuardado]="fechaGuardado"
+				(inicio)="nuevoPresupuesto()"
+				(irProyectos)="irAlListado()"
+			></lib-proyecto-guardado>
+		}
+	} @else if (store.state(); as project) {
+		@if (globalStore.workflow() === 'SIMULACION') {
+			<lib-datos-personales
+				[state]="datosPersonales()"
+				[documentTypes]="documentTypes"
+				[nationalities]="nationalities"
+				translationPrefix="features.produccion.sections"
+				(dataChange)="onDatosPersonalesChange($event)"
+				[isSavingProject]="true"
+			></lib-datos-personales>
+		} @else {
+			<lib-datos-personales
+				[state]="datosPersonales()"
+				[documentTypes]="documentTypes"
+				[nationalities]="nationalities"
+				translationPrefix="features.produccion.sections"
+				(dataChange)="onDatosPersonalesChange($event)"
+				[isSavingProject]="true"
+			></lib-datos-personales>
+		}
+
+		<ds-card class="w-full px-lg" flat color="grey-light">
+			<ds-card-content>
+				<ds-heading level="h3">{{ t('features.produccion.nombre_proyecto.titulo') }}</ds-heading>
+				<ds-input
+					[label]="t('features.produccion.nombre_proyecto.label')"
+					[invalidText]="
+						submitted() && !project.nombreProyecto.trim() ? t('features.produccion.nombre_proyecto.required') : ''
+					"
+					name="nombreProyecto"
+					required
+					[value]="project.nombreProyecto"
+					[invalid]="submitted() && !project.nombreProyecto.trim()"
+					[placeholder]="t('features.produccion.nombre_proyecto.placeholder')"
+					(dsInput)="store.updateData({ nombreProyecto: $event.detail ?? '' })"
+				></ds-input>
+			</ds-card-content>
+		</ds-card>
+
+		<lib-comunicaciones
+			[state]="project.comunicaciones"
+			(comunicacionesChange)="store.updateComunicaciones($event)"
+		></lib-comunicaciones>
+
+		<div class="no-print flex justify-content-space-between align-items-center gap-sm mt-base">
+			<ds-button color="secondary" (click)="volver()">
+				{{ t('features.produccion.actions.volver') }}
+			</ds-button>
+			<div class="flex justify-content-end align-items-center gap-sm">
+				<ds-button color="secondary" (click)="imprimir()">
+					{{ t('features.produccion.actions.imprimir') }}
+				</ds-button>
+				<ds-button
+					color="primary"
+					[disabled]="store.isSaving()"
+					[loading]="store.isSaving()"
+					(click)="guardarProyecto()"
+				>
+					{{
+						project.comunicaciones.enviarDocumentacionEmail
+							? t('features.produccion.actions.guardar_enviar')
+							: t('features.produccion.actions.guardar')
+					}}
+				</ds-button>
+			</div>
+		</div>
+	}
+</div>

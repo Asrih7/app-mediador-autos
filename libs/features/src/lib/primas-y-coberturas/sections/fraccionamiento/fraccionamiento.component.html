@@ -1,0 +1,34 @@
+<ds-card
+	flat
+	color="grey"
+	class="px-lg mb-lg"
+	*transloco="let t; prefix: 'features.primas.sections.fraccionamiento'"
+>
+	<section class="w-full flex flex-direction-column">
+		<ds-heading level="h3" class="mb-sm">
+			{{ t('titulo_seccion') }}
+		</ds-heading>
+
+		@if (this.loadingCotizar()) {
+			<div class="flex flex-direction-column align-items-center">
+				<ds-spinner class="my-md"></ds-spinner>
+			</div>
+		} @else if (this.periodosCobro().length> 0 && this.areModalidadesLoaded()) {
+			<div class="flex gap-xs">
+				<!-- Listado -->
+				<ds-select [required]="true" [value]="this.fraccionadoSeleccionado()" (dsChange)="cambiarFraccionado($event)">
+					@for (periodo of periodosCobro(); track periodo.value) {
+						<ds-select-option [value]="periodo.value"> {{ periodo.label }}</ds-select-option>
+					}
+				</ds-select>
+
+				<!-- Aplicar fraccionado -->
+				<button class="ds-button is-secondary w-10rem mr-xs" (click)="aplicarFraccionado()" [disabled]="!areDiffs()">
+					{{ t('aplicar') }}
+				</button>
+			</div>
+		} @else {
+			<ds-snackbar color="danger" message="Sección temporalmente no disponible."></ds-snackbar>
+		}
+	</section>
+</ds-card>

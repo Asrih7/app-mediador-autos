@@ -1,0 +1,97 @@
+<ng-container *transloco="let t; prefix: 'informacion_poliza'">
+	<section class="py-lg">
+		@if (pestanaActiva() === TAB_POLIZA) {
+			<ds-stack direction="row" class="w-full justify-content-space-between flex-wrap">
+				<ds-stack direction="row">
+					<ds-button square color="secondary" icon="caret-left" size="sm"></ds-button>
+					<ds-heading level="h2">
+						{{ t('titulo_poliza') }}
+						{{ detallesPoliza.salidaPrecio.datosCotizacion.numeroCotizacion }}
+					</ds-heading>
+					<ds-tag color="success">
+						{{ detallesPoliza.contrato.estadoPoliza }}
+					</ds-tag>
+				</ds-stack>
+
+				<ds-stack direction="row">
+					<ds-button color="ghost">{{ t('boton_anular') }}</ds-button>
+					<ds-button color="secondary" icon="download">{{ t('boton_documentacion') }}</ds-button>
+					<ds-button color="primary">{{ t('boton_suplemento') }}</ds-button>
+				</ds-stack>
+			</ds-stack>
+
+			<ds-stack direction="row" class="w-full mt-md flex-wrap">
+				<ds-stack direction="row" class="gap-2xs">
+					<ds-icon name="user-check" size="sm"></ds-icon>
+					<p>
+						{{ detallesPoliza.tomador.nombre }}
+						{{ detallesPoliza.tomador.apellido1 }}
+						{{ detallesPoliza.tomador.apellido2 }}
+					</p>
+				</ds-stack>
+
+				<ds-stack direction="row" class="gap-2xs">
+					<ds-icon name="bell" size="sm"></ds-icon>
+					<p>
+						{{ detallesPoliza.riesgoAutos.vehiculos.modelo }} -
+						{{ detallesPoliza.riesgoAutos.vehiculos.matricula }}
+					</p>
+				</ds-stack>
+
+				<ds-stack direction="row" class="gap-2xs">
+					<ds-icon name="document" size="sm"></ds-icon>
+					<p>
+						{{ detallesPoliza.otrosDatos.nombrePresupuesto }}
+					</p>
+				</ds-stack>
+
+				<ds-stack direction="row" class="gap-2xs">
+					<ds-icon name="date" size="sm"></ds-icon>
+					<p>
+						{{ detallesPoliza.contrato.efectoPoliza }} -
+						{{ detallesPoliza.contrato.vencimientoPoliza }}
+					</p>
+				</ds-stack>
+
+				<ds-stack direction="row" class="gap-2xs">
+					<ds-icon name="check-circle" size="sm"></ds-icon>
+					<p>
+						{{ detallesPoliza.salidaPrecio.escenario.primaTotal | currency: 'EUR' : 'symbol' : '1.2-2' : 'es-ES' }}
+					</p>
+				</ds-stack>
+
+				<ds-stack direction="row" class="gap-2xs">
+					<ds-icon name="clock" size="sm"></ds-icon>
+					<p>
+						{{ detallesPoliza.otrosDatos.medioPago }} -
+						{{ detallesPoliza.negociacion.periodicidadPago }}
+					</p>
+				</ds-stack>
+			</ds-stack>
+		} @else {
+			<ds-heading level="h2">{{ t('titulo') }}</ds-heading>
+		}
+
+		<ds-tabs [value]="pestanaActiva()" (dsChange)="cambiarPestana($event)" class="mt-lg">
+			<ds-tab [name]="TAB_POLIZA">{{ t('tabs.poliza') }}</ds-tab>
+			<ds-tab [name]="TAB_RECIBOS">{{ t('tabs.recibos') }}</ds-tab>
+			<ds-tab [name]="TAB_SINIESTROS">{{ t('tabs.siniestros') }}</ds-tab>
+			<ds-tab [name]="TAB_HISTORICOS">{{ t('tabs.historicos') }}</ds-tab>
+
+			<ds-tab-panel [for]="TAB_POLIZA">
+				<lib-poliza />
+			</ds-tab-panel>
+
+			<ds-tab-panel [for]="TAB_RECIBOS">
+				<lib-recibos-tabla />
+			</ds-tab-panel>
+
+			<ds-tab-panel [for]="TAB_SINIESTROS">
+				<lib-siniestros-tabla />
+			</ds-tab-panel>
+			<ds-tab-panel [for]="TAB_HISTORICOS">
+				<lib-historicos-tabla class="mt-lg" />
+			</ds-tab-panel>
+		</ds-tabs>
+	</section>
+</ng-container>

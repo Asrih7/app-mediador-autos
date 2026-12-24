@@ -1,0 +1,807 @@
+{
+	"auth": {
+		"sesion": {
+			"titulo": "Unauthorized user",
+			"descripcion": "You are not authorized to access the application."
+		}
+	},
+	"tarea_contratacion": {
+		"titulo": "We have registered this endorsement",
+		"aria_label": "Endorsements list",
+		"columnas": {
+			"cliente": "Customer",
+			"fecha_grabacion": "Recording date",
+			"fecha_efecto": "Effective date",
+			"codigo_usuario": "User code",
+			"estado": "Status"
+		},
+		"estados": {
+			"pendiente_peritaje": "Pending expert assessment",
+			"registrado": "Registered",
+			"rechazado": "Rejected"
+		},
+		"descargar": "Download",
+		"tareas": {
+			"titulo": "Pending tasks",
+			"vence": "Due on {{ fecha }}"
+		}
+	},
+	"informacion_poliza": {
+		"titulo": "Policy information",
+		"tabs": {
+			"recibos": "Receipts",
+			"siniestros": "Claims",
+			"historicos": "History"
+		},
+		"historicos": {
+			"tabla_aria": "Policy history",
+			"buscar": "Search policy history",
+			"buscar_placeholder": "Search",
+			"sin_resultados": "No history records found.",
+			"detalle": "Details of change no. {{ numero }}",
+			"pendiente_peritaje": "Pending assessment",
+			"columnas": {
+				"numero": "No.",
+				"categoria": "Category",
+				"tipoModificacion": "Change type",
+				"codigoUsuario": "User code",
+				"fechaGrabacion": "Recorded on",
+				"fechaEfecto": "Effective date",
+				"notificacion": "Notification"
+			}
+		},
+		"recibos": {
+			"tabla_aria": "Receipts list",
+			"buscar": "Search",
+			"sin_resultados": "No receipts found.",
+			"resultados": "{{ total }} results",
+			"columnas": {
+				"numero": "Receipt no.",
+				"importe": "Amount",
+				"estado": "Status",
+				"fecha_efecto": "Effective date",
+				"fecha_vencimiento": "Due date",
+				"forma_cobro": "Payment method"
+			},
+			"estados": {
+				"pendiente": "Pending",
+				"cobrado": "Paid",
+				"anulado": "Cancelled"
+			},
+			"formas_cobro": {
+				"transferencia": "Bank transfer",
+				"domiciliado": "Direct debit",
+				"tarjeta": "Card"
+			},
+			"acciones": {
+				"aria": "Receipt actions",
+				"consulta": "View receipt",
+				"descarga": "Download receipt"
+			}
+		},
+		"siniestros": {
+			"ariaLabel": "Claims list",
+			"columnas": {
+				"expediente": "Claim no.",
+				"fecha_ocurrencia": "Occurrence date",
+				"fecha_apertura": "Opening date",
+				"fecha_cierre": "Closing date",
+				"garantia_afectada": "Affected coverage"
+			},
+			"buscar": "Search claim",
+			"buscar_placeholder": "Search",
+			"sin_resultados": "No claims found."
+		}
+	},
+	"recuperar_proyectos": {
+		"titulo": "Recover projects",
+		"buscar": "Search projects",
+		"buscar_placeholder": "Search",
+		"sin_resultados": "No projects found.",
+		"recuperando": "Recovering project…",
+		"recuperar": "Recover",
+		"acciones_proyecto": "Actions for project {{numero}}",
+		"eliminar": "Delete",
+		"descargar": "Download",
+		"columnas": {
+			"numero": "Project no.",
+			"producto": "Product",
+			"documento": "NIF/NIE/CIF",
+			"nombre": "Project name",
+			"estado": "Status",
+			"prima": "Premium",
+			"fecha": "Date",
+			"acciones": "Actions"
+		},
+		"productos": {
+			"auto": "Car",
+			"moto": "Motorbike"
+		},
+		"estados": {
+			"simulacion": "Simulation",
+			"incompleto": "Incomplete",
+			"guardado": "Saved",
+			"completo": "Complete",
+			"derogacion_solicitada": "Exception requested",
+			"derogacion_aceptada": "Exception accepted",
+			"derogacion_rechazada": "Exception rejected"
+		},
+		"notification_messages": {
+			"cargar_listado_error": "The list of projects could not be retrieved. Please try again later.",
+			"recuperar_proyecto_error": "The selected project could not be retrieved. Please try again later."
+		}
+	},
+	"notificaciones_toast": {
+		"titulo_success": "Success",
+		"titulo_info": "Information",
+		"titulo_warning": "Warning",
+		"titulo_error": "Error"
+	},
+	"features": {
+		"shell": {
+			"titulo": "Pricing 'Cars and vehicles'"
+		},
+		"cliente": {
+			"titulo": "Your customer",
+			"sections": {
+				"busqueda_cliente": {
+					"buscar_cliente_titulo": "Search customer",
+					"label_documento": "Customer NIF/NIE/CIF",
+					"placeholder_documento": "E.g. Z0988765A",
+					"boton_buscar": "Search customer",
+					"aviso_no_encontrado_titulo": "Customer not found",
+					"aviso_no_encontrado_desc": "We could not find any customer with that DNI/NIE/NIF. Fill in the information to continue with the quote.",
+					"boton_buscar_nuevo": "Search again",
+					"boton_completa_datos": "Fill in details",
+					"notification_messages": {
+						"success_200": "Customer data loaded successfully.",
+						"generic_error": "There was a problem searching for the customer."
+					},
+					"errors": {
+						"required": "Please enter a document number.",
+						"documentTypeRequired": "The document type is required.",
+						"invalidDocument": "Please enter a valid document to start the search.",
+						"invalidDni": "The DNI format is not valid or the check letter is incorrect.",
+						"invalidNie": "The NIE format is not valid or the check letter is incorrect.",
+						"invalidNif": "The NIF entered is not valid.",
+						"invalidCif": "The company CIF entered is not valid.",
+						"invalidNrt": "The NRT number is not valid or its check digit fails.",
+						"invalidPassport": "The passport must have between 6 and 9 alphanumeric characters.",
+						"requestFailed": "There was a network error while connecting to the server. Please try again."
+					}
+				},
+				"datos_personales": {
+					"titulo_bloque": "Customer personal details",
+					"descripcion_bloque": "Check that the customer details match before continuing. If they do not, you can edit them.",
+					"label_nombre": "First name",
+					"label_primer_apellido": "First surname",
+					"label_segundo_apellido": "Second surname",
+					"label_fecha_nacimiento": "Date of birth",
+					"label_tipo_documento": "Document type",
+					"label_numero_documento": "Number",
+					"label_nacionalidad": "Country of nationality",
+					"default_country_spain": "Spain",
+					"placeholder_select_documento": "Select the document type",
+					"placeholder_cargando_documentos": "Loading documents...",
+					"placeholder_select_nacionalidad": "Select the nationality",
+					"placeholder_cargando_nacionalidades": "Loading countries...",
+					"error_nacionalidades": "The countries could not be loaded.",
+					"reintentar_nacionalidades": "Retry loading countries",
+					"placeholder_fecha": "Select the date of birth",
+					"label_razon_social": "Company name",
+					"placeholder_razon_social": "Enter the company's legal name"
+				},
+				"direccion_cliente": {
+					"titulo_bloque": "Customer address",
+					"label_busqueda_google": "Customer address",
+					"placeholder_busqueda_google": "Start typing your street...",
+					"label_codigo_postal": "Postal code",
+					"label_provincia": "Province",
+					"label_localidad": "Town/City",
+					"label_otros": "Rest of address (floor, door, ...)",
+					"placeholder_otros": "Rest of address: entrance, floor, door..."
+				}
+			},
+			"footer": {
+				"boton_avanzar": "Confirm customer and continue",
+				"boton_atras": "Back"
+			},
+			"validacion": {
+				"error_title": "Error",
+				"error_generico": "The customer data could not be validated. Check it and try again."
+			}
+		},
+		"vehiculos": {
+			"titulo": "Vehicles",
+			"sections": {
+				"busqueda_vehiculo": {
+					"titulo_seccion": "Vehicle search",
+					"pestana_matricula": "By license plate",
+					"pestana_manual": "Manual search or new vehicles",
+					"pestana_bastidor": "By chassis number (VIN)",
+					"label_marca_vehiculo": "Vehicle make",
+					"label_modelo_vehiculo": "Vehicle model",
+					"no_encuentro_marca_modelo": "I can't find the make/model",
+					"placeholder_input_matricula": "E.g. 1234BCD",
+					"placeholder_input_bastidor": "17-character code",
+					"placeholder_select_marcas": "Select a make",
+					"placeholder_cargando_marcas": "Loading makes...",
+					"placeholder_select_modelos": "Select a model",
+					"placeholder_cargando_modelos": "Loading models...",
+					"placeholder_marca_vehiculo": "Audi",
+					"placeholder_modelo_vehiculo": "2009",
+					"matricula_invalid_message": "Please enter a valid license plate to start the search.",
+					"matricula_validation_error": "The license plate could not be validated. Please try again.",
+					"bastidor_invalid_message": "The chassis number entered is not valid or is empty.",
+					"notification_messages": {
+						"success_200": "Vehicle found successfully.",
+						"not_found_404": "No vehicle was found with the data provided.",
+						"generic_error": "There was a problem searching for the vehicle.",
+						"cargar_marcas_error": "An error occurred while searching for makes; please try again later.",
+						"cargar_modelos_error": "An error occurred while searching for models; please try again later."
+					}
+				},
+				"confirmacion_version": {
+					"titulo_seccion": "Confirm the vehicle version",
+					"label_marca_modelo": "Make and model",
+					"placeholder_buscar_version": "Search version",
+					"filtros": {
+						"anio_fabricacion": "Year of manufacture",
+						"puertas": "Doors",
+						"gasolina": "Petrol",
+						"version": "Version",
+						"cilindradas": "Engine capacity",
+						"potencia": "Power",
+						"opcion_todos": "All",
+						"opcion_todas": "All"
+					},
+					"notification_messages": {
+						"cargar_versiones_error": "An error occurred while searching for versions; please try again later."
+					},
+					"botones": {
+						"confirmar_version": "Confirm version",
+						"no_encuentro_version": "I can't find the version"
+					}
+				},
+				"detalle_vehiculo": {
+					"titulo_informacion": "Vehicle information",
+					"label_fecha_matriculacion": "Date of first registration",
+					"label_codigo_actividad": "Activity code",
+					"label_tiene_remolque": "Does it have a trailer?",
+					"label_tipo_carroceria": "Body type",
+					"label_tipos_uso": "Type of use",
+					"placeholder_selecciona": "Select an option",
+					"opcion_si": "Yes",
+					"opcion_no": "No",
+					"label_otros_usos_sub": "Other uses",
+					"notification_messages": {
+						"cargar_carrocerias_error": "An error occurred while searching for body types; please try again later."
+					}
+				},
+				"accesorios": {
+					"titulo_seccion": "Additional accessories installed",
+					"pregunta_adicionales": "Does your vehicle have additional accessories that are not standard?",
+					"descripcion_cobertura": "Declaring additional accessories will make the coverage of your insurance more accurate in the event of any claim.",
+					"opcion_si": "Yes",
+					"opcion_solo_serie": "Standard only",
+					"opcion_no_declarar": "Do not declare",
+					"opcion_no_declarar_subtab": "Declare amount only",
+					"placeholder_input_buscar": "Search accessory",
+					"placeholder_importe": "E.g. 500",
+					"confirmar_accesorios": "Confirm accessories",
+					"no_accesorios_disponibles_titulo": "No cataloged accessories found",
+					"no_accesorios_disponibles_descripcion": "This vehicle version has no specific additional accessories in the database. If you wish, you can enter an overall value manually in the 'Declare amount only' tab.",
+					"notification_messages": {
+						"cargar_accesorios_error": "An error occurred while searching for accessories; please try again later."
+					}
+				}
+			},
+			"footer": {
+				"boton_avanzar": "Next",
+				"boton_atras": "Back"
+			}
+		},
+		"conductores": {
+			"titulo": "Parties involved",
+			"sections": {
+				"intervinientes": {
+					"titulo_seccion": "Information on the parties involved",
+					"paises_error": "The countries could not be loaded.",
+					"paises_reintentar": "Retry loading countries",
+					"tomador_propietario": "The policyholder is the owner of the vehicle",
+					"tomador_conductor": "The policyholder is the main driver",
+					"titulo_tomador_propietario_conductor": "Policyholder, owner and main driver",
+					"titulo_tomador_propietario": "Policyholder and owner",
+					"titulo_tomador_conductor": "Policyholder and main driver",
+					"titulo_tomador": "Policyholder",
+					"titulo_propietario": "Vehicle owner",
+					"titulo_conductor": "Main driver",
+					"titulo_conductor_ocasional": "Occasional driver",
+					"info_conductor_ocasional": "They only need to be declared if they are under 25 or have held their license for less than 2 years.",
+					"boton": {
+						"agregar_conductor": "Add occasional driver"
+					},
+					"form": {
+						"numero_documento": "Document number",
+						"numero_documento_placeholder": "X9511719T",
+						"nacionalidad": "Nationality",
+						"nacionalidad_placeholder": "Select country...",
+						"paises_cargando": "Loading countries...",
+						"nacimiento": "Date of birth",
+						"tipo_carnet": "License type",
+						"tipo_carnet_placeholder": "Select type...",
+						"fecha_carnet": "License issue date"
+					}
+				},
+				"seguro_anterior": {
+					"titulo_seccion": "Current insurance",
+					"subtitulo_seccion": "Have you had insurance in the last 5 years?",
+					"descripcion_seccion": "Allows the bonus history to be applied and the premium to be adjusted",
+					"boton": {
+						"seguro_vigente": "Yes, currently insured with another company",
+						"sin_seguro": "No, I don't have insurance"
+					},
+					"titulo_seguro_actual": "Current insurance information",
+					"form": {
+						"aseguradora": "Insurance company",
+						"aseguradora_placeholder": "Select an option",
+						"anios_asegurado": "Consecutive years insured with your current company",
+						"anios_asegurado_placeholder": "Select an option",
+						"siniestros": "Have you had any claims for which you were responsible in the last 5 years?",
+						"siniestros_placeholder": "Select an option",
+						"poliza": "Last 5 digits of the current policy",
+						"poliza_placeholder": "E.g. 98973",
+						"poliza_message": "Without this information the price will be calculated without a bonus and you will not be able to save the project."
+					}
+				},
+				"alta": {
+					"titulo_seccion": "Sign-up with Helvetia Caser",
+					"fecha_label": "Insurance start date",
+					"fecha_placeholder": "DD/MM/YYYY",
+					"confirmacion": "I confirm that I have informed the customer about the data processing policy."
+				}
+			},
+			"footer": {
+				"boton_avanzar": "Next",
+				"boton_atras": "Back"
+			}
+		},
+		"primas": {
+			"titulo": "Premiums and coverages",
+			"sections": {
+				"modalidades": {
+					"titulo_seccion": "Insurance plans",
+					"subtitulo_opcionales": "Optional",
+					"mensaje_carga": "Loading plans...",
+					"boton_derogar": "Waiver",
+					"boton_contratar": "Purchase",
+					"tab_comparativa": "Comparison",
+					"boton_ir_modalidad": "Go to plan"
+				},
+				"coberturas_opcionales": {
+					"titulo_seccion": "Optional coverages",
+					"subtitulo_seccion": "To reflect these coverages in the price you must apply them.",
+					"recalcular": "Recalculate prices"
+				},
+				"fraccionamiento": {
+					"titulo_seccion": "Payment split",
+					"aplicar": "Apply"
+				},
+				"otras_opciones": {
+					"titulo_seccion": "Other options",
+					"subtitulo": "Seats and insured capital",
+					"label_plazas": "Insured seats",
+					"label_capital_f": "Death benefit",
+					"label_capital_i": "Disability benefit",
+					"recalcular": "Recalculate prices"
+				}
+			},
+			"footer": {
+				"boton_avanzar": "Save project",
+				"boton_atras": "Previous step",
+				"boton_iniciar_cotizacion": "Start quote",
+				"boton_contratar": "Purchase",
+				"boton_derogar": "Waiver"
+			},
+			"notificaciones": {
+				"success_cotizar": "Quote calculated successfully.",
+				"error_cotizar": "There was a problem calculating the quote. Please try again later.",
+				"error_garantia_ocupantes": "The information on other options could not be loaded. Please try again later."
+			}
+		},
+		"produccion": {
+			"paso": {
+				"produccion": "Production",
+				"generar_proyecto": "Generate project",
+				"solicitar_derogacion": "Request waiver",
+				"resumen": "Summary"
+			},
+			"guardar_proyecto": {
+				"titulo": "Save project"
+			},
+			"sections": {
+				"datos_personales": {
+					"titulo_bloque": "Policyholder details",
+					"descripcion_bloque": "Check that the policyholder details match before continuing. Otherwise, you can edit them.",
+					"label_nombre": "First name",
+					"label_primer_apellido": "First surname",
+					"label_segundo_apellido": "Second surname",
+					"label_fecha_nacimiento": "Date of birth",
+					"label_tipo_documento": "Document type",
+					"label_numero_documento": "Document number",
+					"label_nacionalidad": "Nationality",
+					"placeholder_select_documento": "Select the document type",
+					"placeholder_cargando_documentos": "Loading document types...",
+					"placeholder_select_nacionalidad": "Select the nationality",
+					"placeholder_fecha": "Select the date of birth",
+					"label_razon_social": "Company name",
+					"placeholder_razon_social": "Enter the company's legal name"
+				},
+				"direccion_cliente": {
+					"titulo_bloque": "Vehicle owner's residential address",
+					"label_busqueda_google": "Customer address",
+					"placeholder_busqueda_google": "Start typing the address...",
+					"label_codigo_postal": "Postal code",
+					"label_provincia": "Province",
+					"label_localidad": "Town/City",
+					"label_otros": "Rest of address (floor, door, ...)",
+					"placeholder_otros": "Rest of address: entrance, floor, door..."
+				}
+			},
+			"nombre_proyecto": {
+				"titulo": "Project name",
+				"label": "Project name",
+				"placeholder": "E.g. Project 1",
+				"required": "The project name is required."
+			},
+			"comunicaciones": {
+				"titulo": "Communications",
+				"correo": {
+					"label": "Email",
+					"placeholder": "E.g. name@email.com",
+					"invalid": "Enter a valid email address."
+				},
+				"telefono": {
+					"label": "Phone",
+					"pais": "Country or phone prefix",
+					"prefijoPlaceholder": "Prefix",
+					"prefijoRequerido": "Select a phone prefix.",
+					"numero": "Phone number",
+					"placeholder": "E.g. 600 123 456",
+					"invalid": "Enter a valid phone number."
+				},
+				"idioma": {
+					"label": "Language of communications",
+					"placeholder": "Select a language"
+				},
+				"checks": {
+					"enviar_documentacion": "Send the documentation to the customer by email",
+					"cesion_datos": "You accept the transfer of your data to the companies so that they only contact you",
+					"recibir_comunicaciones": "Send the documentation to the customer by email"
+				},
+				"autorizacion_titulo": "Customer authorization to receive communications"
+			},
+			"actions": {
+				"volver": "Back",
+				"imprimir": "Print",
+				"guardar": "Save project",
+				"guardar_enviar": "Save project and send"
+			},
+			"confirmacion": {
+				"titulo": "Project saved successfully",
+				"numero_label": "Quote number",
+				"nuevo_presupuesto": "New quote",
+				"ir_listado": "Go to the project list",
+				"seguro_contratado": {
+					"titulo": "Insurance contracted",
+					"numero_label": "Policy number",
+					"cliente_label": "Customer",
+					"segmentacion_label": "Segment",
+					"estado_label": "Policy status",
+					"inicio_label": "Coverage start",
+					"fin_label": "Coverage end",
+					"prima_label": "Annual premium",
+					"anio": "year",
+					"descargar": "Download policy",
+					"no_disponible": "The policy download is not available yet.",
+					"fallo": "The policy could not be downloaded. Please try again.",
+					"recibir_domicilio": "Receive the policy documents at home",
+					"domicilio_pendiente": "This was your earlier choice. Delivery has not yet been confirmed.",
+					"pendiente_titulo": "Confirmation pending",
+					"pendiente_descripcion": "The payment has been processed. We are waiting for the final policy details.",
+					"inicio": "Home"
+				},
+				"proyecto_guardado": {
+					"titulo": "Quote saved",
+					"numero_label": "Project number",
+					"cliente_label": "Client",
+					"fecha_guardado_label": "Date saved",
+					"descargar_presupuesto": "Download quote",
+					"inicio": "Home",
+					"ir_proyectos": "Go to projects",
+					"modal": {
+						"titulo": "Download quote",
+						"descripcion": "Select the information to export to the PDF.",
+						"seleccionar_todo": "Select all",
+						"condiciones_particulares": "Specific conditions",
+						"condiciones_generales": "General conditions",
+						"seleccion_requerida": "Select at least one option to continue",
+						"no_disponible": "Quote download is not available yet.",
+						"cancelar": "Cancel",
+						"descargar": "Download"
+					}
+				}
+			},
+			"errors": {
+				"guardar_generico": "The project could not be saved. Please try again."
+			},
+			"derogaciones": {
+				"titulo": "Request waiver",
+				"notas": {
+					"titulo": "Note on the waiver",
+					"label": "Note on waiver",
+					"placeholder": "Description for waiver"
+				},
+				"actions": {
+					"imprimir": "Print",
+					"volver": "Back to premiums and coverages",
+					"solicitar": "Request waiver"
+				},
+				"confirmacion": {
+					"titulo": "Waiver request sent successfully"
+				},
+				"errors": {
+					"solicitar_generico": "The waiver request could not be sent. Please try again."
+				}
+			},
+			"footer": {
+				"boton_avanzar": "Continue",
+				"boton_atras": "Previous step"
+			},
+			"resumen": {
+				"titulo": "Summary",
+				"bloques": {
+					"poliza": {
+						"titulo": "Policy summary",
+						"tomador": "Policyholder name:",
+						"vehiculo": "Vehicle:",
+						"modalidad": "Plan:",
+						"prima": "Premium:",
+						"inicio": "Coverage start:",
+						"fin": "Coverage end:"
+					},
+					"cliente": {
+						"titulo": "Customer information",
+						"nombre": "First name and surname:",
+						"documento": "Document:",
+						"nacimiento": "Date of birth:",
+						"nacionalidad": "Nationality:",
+						"direccion": "Address:",
+						"cp": "Postal code:",
+						"localidad": "Town/City:"
+					},
+					"vehiculo": {
+						"titulo": "Vehicle information",
+						"version": "Version:",
+						"matriculacion": "Registration date:",
+						"remolque": "Trailer:",
+						"carroceria": "Body type:",
+						"uso": "Use:",
+						"accesorios": "Declared accessories:"
+					},
+					"beneficiarios": {
+						"titulo": "Beneficiaries",
+						"danios": "Damages beneficiary",
+						"garantia": "Guarantee beneficiary",
+						"nombre": "Name:",
+						"documento": "ID number:",
+						"nacionalidad": "Nationality:",
+						"mismo": "The damages and guarantee beneficiary is the same person."
+					}
+				},
+				"detalles": {
+					"intervinientes": {
+						"titulo": "Parties",
+						"editar_intervinientes": "Edit parties",
+						"editar_contacto": "Edit contact details",
+						"roles": {
+							"tomador": "Policyholder",
+							"propietario": "Owner",
+							"habitual": "Main driver",
+							"ocasional": "Occasional driver"
+						},
+						"campos": {
+							"nombre": "Full name:",
+							"documento": "ID number:",
+							"nacimiento": "Date of birth:",
+							"carnet": "Licence type:",
+							"obtencion": "Licence issue date:",
+							"tratamiento": "Title:",
+							"telefono": "Phone:",
+							"email": "Email:",
+							"idioma": "Documentation language:",
+							"direccion": "Address:",
+							"codigo_postal": "Postal code:",
+							"localidad": "Town:",
+							"provincia": "Province:",
+							"misma_direccion": "Same address as the policyholder"
+						}
+					},
+					"coberturas": {
+						"titulo": "Premiums and coverages",
+						"modalidad": "Plan purchased:",
+						"fraccionamiento": "Payment split:",
+						"primaTotal": "Total commercial premium:",
+						"subtitulos": {
+							"incluidas": "Included",
+							"opcionales": "Optional"
+						},
+						"vacioOpcionales": "No additional optional coverages have been selected."
+					}
+				},
+				"formulario": {
+					"comunicaciones": {
+						"titulo": "Communications",
+						"recibirDomicilio": "Receive the policy documentation at home"
+					},
+					"pago": {
+						"titulo": "Payment method - Direct debit",
+						"tituloPrimerPago": "Payment method - First payment",
+						"primerPagoDiferente": "First payment different from the direct debit",
+						"avisoPlataforma": "When you click \"Process payment\" we will take you to the platform to complete the first payment.",
+						"opciones": {
+							"domiciliacion": "Direct debit",
+							"tarjeta": "Debit or credit card",
+							"bizum": "Bizum",
+							"otros": "Other"
+						},
+						"camposIban": {
+							"iban": "Bank IBAN",
+							"ibanPlaceholder": "E.g. ES0000090090099876543210",
+							"titular": "First name",
+							"titularPlaceholder": "E.g. Ana María",
+							"apellido1": "First surname",
+							"apellido2": "Second surname",
+							"apellidoPlaceholder": "E.g. Hernández"
+						},
+						"terminos": "I accept the payment terms and conditions"
+					}
+				},
+				"notification_messages": {
+					"success_200": "The insurance has been purchased successfully",
+					"generic_error": "An error occurred while purchasing. Please try again later.",
+					"error_forma_pago": "An error occurred while retrieving the available payment methods, please try again later."
+				}
+			},
+			"datos_contratacion": {
+				"titulo": "Contracting details",
+				"subtitulo": "Before issuing the policy, some relevant details still need to be completed.",
+				"vehiculo": {
+					"titulo": "Vehicle",
+					"matricula": "License plate",
+					"matricula_placeholder": "Enter the license plate number",
+					"ayuda": "We will check that the license plate matches the vehicle provided. If it does not match, the premium may change.",
+					"confirmar": "Confirm",
+					"coincide": "The license plate matches the previous data (make, model and first registration date).",
+					"no_coincide": "The license plate does not match the previous data ({{campos}}). Please go back to the vehicles step and complete the data there.",
+					"error_generico": "The license plate could not be checked. Please try again.",
+					"campos": {
+						"marca": "make",
+						"modelo": "model",
+						"fechaPrimeraMatriculacion": "first registration date"
+					}
+				},
+				"seguro": {
+					"titulo": "Current insurance information",
+					"compania": "Current insurance company",
+					"compania_placeholder": "Select an option",
+					"digitos_poliza": "Last 5 digits of the current policy",
+					"digitos_placeholder": "E.g. 12345",
+					"ayuda": "With this data we will check the customer's bonus. If it does not match the declared one, the premium may change.",
+					"confirmar": "Confirm",
+					"coincide": "The insurance matches the previous data (number of claims and years with the company).",
+					"no_coincide": "The insurance does not match the previous data ({{campos}}). Please go back to the drivers step and complete the data there.",
+					"error_generico": "The current insurance could not be checked. Please try again.",
+					"campos": {
+						"numeroSiniestros": "number of claims",
+						"aniosCompania": "years with the company"
+					}
+				},
+				"tomador": {
+					"titulo": "Policyholder",
+					"tratamiento": "Title",
+					"tratamiento_placeholder": "Select",
+					"nombre": "First name",
+					"primer_apellido": "First surname",
+					"segundo_apellido": "Second surname",
+					"comunicaciones": {
+						"titulo": "Communications",
+						"email": "Email",
+						"email_placeholder": "E.g. name@email.com",
+						"email_invalido": "Enter a valid email address.",
+						"telefono": "Phone",
+						"telefono_pais": "Prefix",
+						"telefono_placeholder": "E.g. 600 123 456",
+						"telefono_invalido": "Enter a valid phone number.",
+						"idioma": "Documentation language",
+						"idioma_placeholder": "Select a language"
+					},
+					"razon_social": "Company name"
+				},
+				"intervinientes": {
+					"titulo": "Other parties",
+					"roles": {
+						"PROPIETARIO": "Owner",
+						"CONDUCTOR_HABITUAL": "Main driver",
+						"CONDUCTOR_OCASIONAL": "Occasional driver"
+					},
+					"roles_min": {
+						"PROPIETARIO": "owner",
+						"CONDUCTOR_HABITUAL": "main driver",
+						"CONDUCTOR_OCASIONAL": "occasional driver"
+					},
+					"tratamiento": "Title",
+					"tratamiento_placeholder": "Select",
+					"nombre": "First name",
+					"primer_apellido": "First surname",
+					"segundo_apellido": "Second surname",
+					"telefono": "Phone",
+					"misma_direccion": "Same address as the policyholder",
+					"direccion": {
+						"titulo": "{{rol}}'s address"
+					},
+					"direccion_cliente": {
+						"label_busqueda_google": "Address",
+						"placeholder_busqueda_google": "Start typing the address...",
+						"label_codigo_postal": "Postal code",
+						"label_provincia": "Province",
+						"label_localidad": "City",
+						"label_otros": "Rest of address (Floor, door,...)",
+						"placeholder_otros": "Entrance, floor, door..."
+					}
+				},
+				"beneficiarios": {
+					"titulo": "Beneficiaries",
+					"danios_titulo": "Damages beneficiary",
+					"garantia_titulo": "Guarantee beneficiary",
+					"nombre": "First name",
+					"primer_apellido": "First surname",
+					"segundo_apellido": "Second surname",
+					"dni": "ID number",
+					"dni_invalido": "Enter a valid ID number.",
+					"nacionalidad": "Nationality",
+					"mismo_beneficiario": "The damages and guarantee beneficiary is the same person"
+				},
+				"footer": {
+					"guardar_proyecto": "Save project",
+					"paso_anterior": "Previous step",
+					"revisar_y_contratar": "Review and contract"
+				}
+			}
+		},
+		"simulacion": {
+			"titulo": "Simulation 'Cars and vehicles'",
+			"sections": {
+				"datos_cliente": {
+					"titulo": "Customer personal details",
+					"descripcion": "Check that the customer details match before continuing. If they do not, you can edit them.",
+					"label_fecha_nacimiento": "Date of birth",
+					"label_nacionalidad": "Nationality",
+					"placeholder_nacionalidad": "Spain",
+					"label_codigo_postal": "Postal code",
+					"placeholder_codigo_postal": "37008"
+				},
+				"accesorios": {
+					"titulo": "Does it have additional accessories?",
+					"subtitulo": "Only the additional accessories that are declared are insured; those not indicated will not be covered.",
+					"opcion_si": "Yes",
+					"opcion_no_declarar": "Do not declare",
+					"label_importe": "Total value of the additional accessories",
+					"maximo_importe": "(maximum €12,000)",
+					"placeholder_importe": "E.g. 500"
+				}
+			},
+			"boton_ver_simulacion": "View premium simulation"
+		}
+	}
+}

@@ -1,0 +1,65 @@
+<ng-container *transloco="let t; prefix: 'features.produccion.datos_contratacion.beneficiarios'">
+	@for (bloque of bloques; track bloque) {
+		@if (bloque === 'danios' || !beneficiarios().mismoBeneficiario) {
+			@let persona = beneficiarios()[bloque];
+			<section class="w-full flex flex-direction-column">
+				<ds-heading level="h5">
+					{{ bloque === 'danios' ? t('danios_titulo') : t('garantia_titulo') }}
+				</ds-heading>
+
+				<div class="ds-grid is-multiline m-none">
+					<ds-input
+						class="ds-col mobile:is-12 p-xs m-none"
+						[label]="t('nombre')"
+						[required]="true"
+						[value]="persona.nombre"
+						(dsInput)="onCampo(bloque, 'nombre', $event)"
+					></ds-input>
+
+					<ds-input
+						class="ds-col mobile:is-12 p-xs m-none"
+						[label]="t('primer_apellido')"
+						[required]="true"
+						[value]="persona.primerApellido"
+						(dsInput)="onCampo(bloque, 'primerApellido', $event)"
+					></ds-input>
+
+					<ds-input
+						class="ds-col mobile:is-12 p-xs m-none"
+						[label]="t('segundo_apellido')"
+						[required]="true"
+						[value]="persona.segundoApellido"
+						(dsInput)="onCampo(bloque, 'segundoApellido', $event)"
+					></ds-input>
+
+					<ds-input
+						class="ds-col mobile:is-12 p-xs m-none"
+						[label]="t('dni')"
+						[required]="true"
+						[invalid]="dniInvalido(persona)"
+						[invalidText]="dniInvalido(persona) ? t('dni_invalido') : ''"
+						[value]="persona.dni"
+						(dsInput)="onCampo(bloque, 'dni', $event)"
+					></ds-input>
+
+					<ds-select
+						class="ds-col mobile:is-12 p-xs m-none"
+						[label]="t('nacionalidad')"
+						[required]="true"
+						[searchable]="true"
+						[value]="persona.nacionalidad ?? ''"
+						(dsChange)="onCampo(bloque, 'nacionalidad', $event)"
+					>
+						@for (nacionalidad of nacionalidades(); track nacionalidad.value) {
+							<ds-select-option [value]="nacionalidad.value">{{ nacionalidad.label }}</ds-select-option>
+						}
+					</ds-select>
+				</div>
+			</section>
+		}
+	}
+
+	<ds-checkbox [checked]="beneficiarios().mismoBeneficiario" (dsChange)="onMismoBeneficiario($event)">
+		{{ t('mismo_beneficiario') }}
+	</ds-checkbox>
+</ng-container>

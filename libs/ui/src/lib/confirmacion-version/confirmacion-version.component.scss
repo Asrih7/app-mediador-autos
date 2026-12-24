@@ -1,0 +1,14 @@
+ds-radio {
+	--radio-tile-base-background-color: var(--ds-alias-surface-purple-lighter);
+	--radio-tile-active-background-color: var(--ds-alias-surface-purple-light);
+	--radio-tile-hover-background-color: var(--ds-alias-surface-purple-light);
+
+	&.is-checked {
+		--radio-tile-base-background-color: var(--ds-alias-surface-purple-light);
+	}
+}
+
+ds-radio-group {
+	--ds-radio-group-gap-inline: 0;
+	--ds-radio-group-gap-stacked: 0;
+}

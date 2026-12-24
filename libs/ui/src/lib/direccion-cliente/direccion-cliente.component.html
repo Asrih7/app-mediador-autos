@@ -1,0 +1,66 @@
+<ng-container *transloco="let t; prefix: translationPrefix()">
+	@if (titulo(); as tituloBloque) {
+		@switch (tituloNivel()) {
+			@case ('h3') {
+				<ds-heading level="h3">{{ tituloBloque }}</ds-heading>
+			}
+			@case ('h4') {
+				<ds-heading level="h4">{{ tituloBloque }}</ds-heading>
+			}
+			@default {
+				<ds-heading level="h5">{{ tituloBloque }}</ds-heading>
+			}
+		}
+	}
+
+	<div class="ds-grid is-multiline m-none">
+		<ds-input
+			#autocompleteInput
+			class="ds-col {{ busquedaColumnClass() ?? columnClass() }}"
+			type="text"
+			autocomplete="on"
+			[label]="t('direccion_cliente.label_busqueda_google')"
+			[required]="true"
+			[placeholder]="t('direccion_cliente.placeholder_busqueda_google')"
+			[value]="direccion().busquedaGoogle || direccion().nombreVia"
+			(dsInput)="onInput($event)"
+		></ds-input>
+
+		<ds-input
+			class="ds-col {{ columnClass() }}"
+			type="text"
+			[label]="t('direccion_cliente.label_otros')"
+			[required]="false"
+			[placeholder]="t('direccion_cliente.placeholder_otros')"
+			[value]="direccion().otros || ''"
+			(dsInput)="direccionChange.emit({ otros: $event.detail ?? '' })"
+		></ds-input>
+
+		<ds-input
+			class="ds-col {{ columnClass() }}"
+			[label]="t('direccion_cliente.label_codigo_postal')"
+			[required]="true"
+			[disabled]="bloqueado().codigoPostal"
+			[value]="direccion().codigoPostal"
+			(dsInput)="direccionChange.emit({ codigoPostal: $event.detail ?? '' })"
+		></ds-input>
+
+		<ds-input
+			class="ds-col {{ columnClass() }}"
+			[label]="t('direccion_cliente.label_localidad')"
+			[required]="true"
+			[disabled]="bloqueado().localidad"
+			[value]="direccion().localidad"
+			(dsInput)="direccionChange.emit({ localidad: $event.detail ?? '' })"
+		></ds-input>
+
+		<ds-input
+			class="ds-col {{ columnClass() }}"
+			[label]="t('direccion_cliente.label_provincia')"
+			[required]="true"
+			[disabled]="bloqueado().provincia"
+			[value]="direccion().provincia"
+			(dsInput)="direccionChange.emit({ provincia: $event.detail ?? '' })"
+		></ds-input>
+	</div>
+</ng-container>

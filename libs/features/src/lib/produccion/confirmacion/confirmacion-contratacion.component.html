@@ -1,0 +1,19 @@
+<main
+	*transloco="let t; prefix: 'features.produccion.confirmacion.seguro_contratado'"
+	class="flex flex-direction-column align-items-start gap-base py-base"
+>
+	@if (resultado(); as confirmacion) {
+		@if (confirmacion.tipo === 'contratada') {
+			<ds-heading level="h3">{{ t('titulo') }}</ds-heading>
+			<lib-poliza-contratada
+				class="w-full"
+				[poliza]="confirmacion.poliza"
+				[recibirDomicilio]="confirmacion.recibirDomicilio"
+			></lib-poliza-contratada>
+		} @else {
+			<ds-heading level="h3">{{ t('pendiente_titulo') }}</ds-heading>
+			<ds-notification color="outline-default" role="status">{{ t('pendiente_descripcion') }}</ds-notification>
+			<ds-button color="primary" (click)="irInicio()">{{ t('inicio') }}</ds-button>
+		}
+	}
+</main>

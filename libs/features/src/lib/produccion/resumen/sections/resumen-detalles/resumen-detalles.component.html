@@ -1,0 +1,140 @@
+<ng-container *transloco="let t; prefix: 'features.produccion.resumen.detalles'">
+	<!-- 4. BLOQUE: INTERVINIENTES (el tomador y los que son otra persona) -->
+	<lib-card-accordion
+		[title]="t('intervinientes.titulo')"
+		[icon]="intervinientesIcon()"
+		[showEditButton]="true"
+		[editLabel]="t('intervinientes.editar_intervinientes')"
+		[secondaryEditLabel]="t('intervinientes.editar_contacto')"
+		(editClicked)="edit.emit('intervinientes')"
+		(secondaryEditClicked)="edit.emit('produccion/datos-contratacion')"
+	>
+		<div class="ds-grid is-multiline p-base">
+			@for (fila of personas(); track $index) {
+				<div class="ds-col is-12 border border-grey-light">
+					<ds-heading level="h5" class="mb-sm text-primary">{{
+						fila.rol === 'tomador' ? (tituloTomador() | transloco) : t('intervinientes.roles.' + fila.rol)
+					}}</ds-heading>
+					<div class="flex flex-direction-row text-sm">
+						<div class="ds-col">
+							<strong>{{ t('intervinientes.campos.documento') }}</strong>
+							<p class="m-none">{{ fila.persona.documento }}</p>
+						</div>
+						<div class="ds-col">
+							<strong>{{ t('intervinientes.campos.nacimiento') }}</strong>
+							<p class="m-none">{{ fila.persona.fechaNacimiento }}</p>
+						</div>
+						<div class="ds-col">
+							<strong>{{ t('intervinientes.campos.carnet') }}</strong>
+							<p class="m-none">{{ fila.persona.tipoCarnet }}</p>
+						</div>
+						<div class="ds-col">
+							<strong>{{ t('intervinientes.campos.obtencion') }}</strong>
+							<p class="m-none">{{ fila.persona.edadObtencion }}</p>
+						</div>
+						<div class="ds-col">
+							<strong>{{ t('intervinientes.campos.tratamiento') }}</strong>
+							<p class="m-none">{{ fila.persona.tratamiento }}</p>
+						</div>
+					</div>
+					<div class="flex flex-direction-row text-sm mt-sm">
+						<div class="ds-col">
+							<strong>{{ t('intervinientes.campos.nombre') }}</strong>
+							<p class="m-none">{{ fila.persona.nombre }}</p>
+						</div>
+						<div class="ds-col">
+							<strong>{{ t('intervinientes.campos.telefono') }}</strong>
+							<p class="m-none">{{ fila.persona.telefono }}</p>
+						</div>
+						@if (fila.persona.email) {
+							<div class="ds-col">
+								<strong>{{ t('intervinientes.campos.email') }}</strong>
+								<p class="m-none">{{ fila.persona.email }}</p>
+							</div>
+						}
+						@if (fila.persona.idioma) {
+							<div class="ds-col">
+								<strong>{{ t('intervinientes.campos.idioma') }}</strong>
+								<p class="m-none">{{ fila.persona.idioma }}</p>
+							</div>
+						}
+					</div>
+					@if (fila.rol !== 'tomador' && fila.persona.mismaDireccionTomador === true) {
+						<p class="m-none mt-sm text-info text-base font-weight-bold">
+							{{ t('intervinientes.campos.misma_direccion') }}
+						</p>
+					} @else if (fila.rol !== 'tomador' && fila.persona.mismaDireccionTomador === false) {
+						<div class="flex flex-direction-row text-sm mt-sm">
+							<div class="ds-col">
+								<strong>{{ t('intervinientes.campos.direccion') }}</strong>
+								<p class="m-none">{{ fila.persona.direccion?.direccion }}</p>
+							</div>
+							<div class="ds-col">
+								<strong>{{ t('intervinientes.campos.codigo_postal') }}</strong>
+								<p class="m-none">{{ fila.persona.direccion?.codigoPostal }}</p>
+							</div>
+							<div class="ds-col">
+								<strong>{{ t('intervinientes.campos.localidad') }}</strong>
+								<p class="m-none">{{ fila.persona.direccion?.localidad }}</p>
+							</div>
+							<div class="ds-col">
+								<strong>{{ t('intervinientes.campos.provincia') }}</strong>
+								<p class="m-none">{{ fila.persona.direccion?.provincia }}</p>
+							</div>
+						</div>
+					}
+				</div>
+			}
+		</div>
+	</lib-card-accordion>
+
+	<!-- 5. BLOQUE: PRIMAS Y COBERTURAS -->
+	<lib-card-accordion
+		[title]="t('coberturas.titulo')"
+		[icon]="primasCoberturasIcon()"
+		[showEditButton]="true"
+		(editClicked)="edit.emit('primas-y-coberturas')"
+	>
+		<div class="ds-grid is-multiline p-base">
+			<div class="ds-col is-4 text-base">
+				<strong>{{ t('coberturas.modalidad') }}</strong>
+				<p class="m-none">{{ data().coberturas.modalidad }}</p>
+			</div>
+			<div class="ds-col is-4 text-base">
+				<strong>{{ t('coberturas.fraccionamiento') }}</strong>
+				<p class="m-none">{{ data().coberturas.fraccionamiento.label }}</p>
+			</div>
+			<div class="ds-col is-4 text-base">
+				<strong>{{ t('coberturas.primaTotal') }}</strong>
+				<p class="m-none text-primary font-weight-bold">{{ data().primaTotal }}</p>
+			</div>
+
+			<!-- COLUMNA COBERTURAS INCLUIDAS -->
+			<ds-card flat class="ds-col is-6 text-sm">
+				<ds-heading level="h5" class="mb-sm text-primary">{{ t('coberturas.subtitulos.incluidas') }}</ds-heading>
+				<ul class="unordered-list has-icon-check m-none">
+					@for (cobertura of data().coberturas.incluidas; track cobertura) {
+						<li class="mb-xs">{{ cobertura }}</li>
+					}
+				</ul>
+			</ds-card>
+
+			<!-- COLUMNA COBERTURAS OPCIONALES CONTRATADAS -->
+			<ds-card flat class="ds-col is-6 text-sm card-color-purple" color="purple">
+				<ds-heading level="h5" class="mb-sm text-primary">{{ t('coberturas.subtitulos.opcionales') }}</ds-heading>
+				@if (data().coberturas.opcionales.length> 0) {
+					<ul class="unordered-list has-icon-check m-none">
+						@for (opcional of data().coberturas.opcionales; track opcional.label) {
+							<li class="mb-xs">
+								<span>{{ opcional.label }}</span>
+								<span>{{ opcional.precio }}</span>
+							</li>
+						}
+					</ul>
+				} @else {
+					<p class="m-none">{{ t('coberturas.vacioOpcionales') }}</p>
+				}
+			</ds-card>
+		</div>
+	</lib-card-accordion>
+</ng-container>

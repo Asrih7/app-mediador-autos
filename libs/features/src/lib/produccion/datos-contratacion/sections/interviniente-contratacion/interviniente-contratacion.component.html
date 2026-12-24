@@ -1,0 +1,76 @@
+<ng-container *transloco="let t; prefix: 'features.produccion.datos_contratacion.intervinientes'">
+	<section class="w-full flex flex-direction-column">
+		<ds-heading level="h5">
+			{{ t('roles.' + rolKey()) }} · {{ persona().numeroDocumento }}
+		</ds-heading>
+
+		<div class="ds-grid is-multiline">
+			<ds-select
+				class="ds-col is-3 mobile:is-12"
+				[label]="t('tratamiento')"
+				[required]="true"
+				[value]="persona().tratamiento ?? ''"
+				[placeholder]="t('tratamiento_placeholder')"
+				(dsChange)="onTratamiento($event)"
+			>
+				@for (tratamiento of tratamientos(); track tratamiento.value) {
+					<ds-select-option [value]="tratamiento.value">{{
+						tratamiento.label
+					}}</ds-select-option>
+				}
+			</ds-select>
+
+			<ds-input
+				class="ds-col is-3 mobile:is-12"
+				[label]="t('nombre')"
+				[required]="true"
+				[value]="persona().nombre ?? ''"
+				(dsInput)="onPersona('nombre', $event)"
+			></ds-input>
+
+			<ds-input
+				class="ds-col is-3 mobile:is-12"
+				[label]="t('primer_apellido')"
+				[required]="true"
+				[value]="persona().primerApellido ?? ''"
+				(dsInput)="onPersona('primerApellido', $event)"
+			></ds-input>
+
+			<ds-input
+				class="ds-col is-3 mobile:is-12"
+				[label]="t('segundo_apellido')"
+				[required]="false"
+				[value]="persona().segundoApellido ?? ''"
+				(dsInput)="onPersona('segundoApellido', $event)"
+			></ds-input>
+
+			<ds-phone-input
+				class="ds-col is-3 mobile:is-12"
+				[label]="t('telefono')"
+				[required]="true"
+				[country]="paisTelefono() ?? 'ES'"
+				[value]="telefono().internationalNumber || null"
+				[invalid]="telefonoInvalido()"
+				(dsInput)="onTelefonoChange($event)"
+				(dsChange)="onTelefonoChange($event)"
+				(dsCountryChange)="onPaisTelefonoChange($event)"
+			></ds-phone-input>
+		</div>
+
+		<ds-checkbox class="mt-sm" [checked]="mismaDireccionTomador()" (dsChange)="onMismaDireccion($event)">
+			{{ t('misma_direccion') }}
+		</ds-checkbox>
+
+		@if (!mismaDireccionTomador()) {
+			<div class="border radius p-base mt-base">
+				<lib-direccion-cliente
+					[titulo]="t('direccion.titulo', { rol: t('roles_min.' + rolKey()) })"
+					tituloNivel="h5"
+					translationPrefix="features.produccion.datos_contratacion.intervinientes"
+					[direccion]="direccion()"
+					(direccionChange)="onDireccionChange($event)"
+				></lib-direccion-cliente>
+			</div>
+		}
+	</section>
+</ng-container>

@@ -1,0 +1,17 @@
+ds-carousel {
+	// Las tres columnas ya suman el 100%. El padding de cada elemento separa las tarjetas.
+	--carousel-gap: 0;
+}
+
+ds-carousel-item {
+	box-sizing: border-box;
+	min-width: 0;
+}
+
+ds-card.card-color-white {
+	--card-color-background: var(--ds-alias-surface-white);
+
+	&.is-selected {
+		--card-color-background: var(--ds-alias-surface-purple-light);
+	}
+}

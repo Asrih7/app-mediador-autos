@@ -1,0 +1,50 @@
+// Capa de tokens semanticos de la aplicacion.
+//
+// Mapea ROLES de la app (titulo, etiqueta, texto secundario...) a tokens de Helvetia. Si Helvetia renombra o
+// cambia un token, solo se edita este fichero. Se usa desde SCSS con var(--app-*).
+//
+// En plantillas se usan los componentes (ds-heading, ds-text) o las utilidades de Helvetia (text-*, font-weight-*).
+// Las utilidades llevan !important y leen directamente los --ds-*, por lo que NO pasan por esta capa.
+//
+// Casos sin token exacto en Helvetia:
+// - No existe --ds-alias-text-size-xl/3xl/md: los tamanos usan --ds-device-text-size-* (responsive).
+// - Letter-spacing distinto de 0 (p. ej. .05em en etiquetas): no hay token, se descarta.
+// - 13px: no hay token, redondear a xs (12) o sm (14).
+// - OJO: html tiene font-size 14px (styles.scss), asi que 1rem = 14px.
+
+:root {
+	// Familias tipograficas
+	--app-font-heading: var(--ds-alias-text-family-heading);
+	--app-font-body: var(--ds-alias-text-family-text);
+
+	// Titulos y subtitulos (preferir <ds-heading>; estos tokens son para marcado propio)
+	--app-title-size: var(--ds-device-text-size-2xl);
+	--app-title-weight: var(--ds-alias-text-weight-bold);
+	--app-title-line-height: var(--ds-alias-text-line-height-heading);
+	--app-subtitle-size: var(--ds-device-text-size-lg);
+	--app-subtitle-weight: var(--ds-alias-text-weight-bold);
+
+	// Cuerpo y etiquetas
+	--app-body-size: var(--ds-device-text-size-base);
+	--app-body-line-height: var(--ds-alias-text-line-height-text);
+	--app-label-size: var(--ds-device-text-size-sm);
+	--app-label-weight: var(--ds-alias-text-weight-bold);
+	--app-caption-size: var(--ds-device-text-size-xs);
+	--app-amount-size: var(--ds-device-text-size-xl);
+
+	// Colores de texto
+	--app-text-color: var(--ds-alias-text-color-primary);
+	--app-text-color-secondary: var(--ds-alias-text-color-grey);
+	--app-text-color-muted: var(--ds-alias-text-color-hint);
+	--app-text-color-disabled: var(--ds-alias-text-color-disabled);
+	--app-text-color-success: var(--ds-alias-text-color-success);
+	--app-text-color-warning: var(--ds-alias-text-color-warning);
+	--app-text-color-danger: var(--ds-alias-text-color-danger);
+	--app-text-color-info: var(--ds-alias-text-color-info);
+	--app-text-color-inverted: var(--ds-alias-text-color-inverted-primary);
+
+	// Superficies
+	--app-surface-card: var(--ds-alias-surface-grey-lighter);
+	--app-surface-card-highlight: var(--ds-alias-surface-purple-lighter);
+	--app-surface-selected: var(--ds-alias-surface-primary-subtle);
+}

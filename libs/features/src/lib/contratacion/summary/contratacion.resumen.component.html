@@ -1,0 +1,93 @@
+<section class="contracted-insurance mx-auto w-full px-base pb-lg tablet:px-lg">
+	<ds-heading level="h2" space="bottom">Seguro contratado</ds-heading>
+
+	@if (insurance$ | async; as insurance) {
+		<ds-card class="w-full overflow-hidden radius-lg shadow">
+			<!-- HEADER -->
+			<ds-card-content
+				class="flex align-items-center justify-content-space-between gap-base bg-green-lighter py-base px-lg mobile:flex-direction-column mobile:align-items-start"
+			>
+				<div class="flex align-items-center gap-base">
+					<div class="flex align-items-center justify-content-center w-4rem h-4rem radius-rounded bg-white shadow">
+						<ds-icon [svg]="iconShield" size="xl"></ds-icon>
+					</div>
+
+					<ds-heading level="h4">{{ insurance.title }}</ds-heading>
+				</div>
+
+				<div class="flex flex-direction-column justify-content-center align-items-end gap-xs mobile:align-items-start">
+					<span class="text-sm font-weight-bold">Número de póliza</span>
+					<span class="text-sm">{{ insurance.policyNumber }}</span>
+				</div>
+			</ds-card-content>
+
+			<!-- DATOS -->
+			<div class="ds-grid is-multiline gap-xl px-xl py-lg">
+				<div class="ds-col is-12 tablet:is-4 desktop:is-2 flex flex-direction-column gap-xs">
+					<span class="text-xs font-weight-bold uppercase text-grey">Cliente</span>
+					<span class="flex align-items-center text-base">{{ insurance.customer.fullName }}</span>
+				</div>
+
+				<div class="ds-col is-12 tablet:is-4 desktop:is-2 flex flex-direction-column gap-xs">
+					<span class="text-xs font-weight-bold uppercase text-grey">Segmentación</span>
+					<ds-tag color="purple">{{ insurance.customer.segmentation }}</ds-tag>
+				</div>
+
+				<div class="ds-col is-12 tablet:is-4 desktop:is-2 flex flex-direction-column gap-xs">
+					<span class="text-xs font-weight-bold uppercase text-grey">Inicio cobertura</span>
+					<span class="flex align-items-center text-base">{{ insurance.coverage.startDate }}</span>
+				</div>
+
+				<div class="ds-col is-12 tablet:is-4 desktop:is-2 flex flex-direction-column gap-xs">
+					<span class="text-xs font-weight-bold uppercase text-grey">Fin cobertura</span>
+					<span class="flex align-items-center text-base">{{ insurance.coverage.endDate }}</span>
+				</div>
+
+				<div class="ds-col is-12 tablet:is-4 desktop:is-2 flex flex-direction-column gap-xs">
+					<span class="text-xs font-weight-bold uppercase text-grey">Prima anual</span>
+					<span class="flex align-items-center text-xl font-weight-bold">
+						@if (insurance.annualPremium) {
+							{{ insurance.annualPremium | currency: insurance.currency : 'symbol' : '1.2-2' }}
+						} @else {
+							-
+						}
+					</span>
+				</div>
+
+				<div
+					class="ds-col is-12 tablet:is-4 desktop:is-2 flex align-items-center justify-content-center touch:justify-content-start"
+				>
+					<ds-button color="link" size="sm" (click)="downloadPolicy()">
+						<span class="inline-flex align-items-center gap-xs white-space-nowrap">
+							<ds-icon [svg]="iconDownload"></ds-icon>
+							<span>Descargar póliza</span>
+						</span>
+					</ds-button>
+				</div>
+			</div>
+		</ds-card>
+
+		<!-- WELCOME PACK -->
+		<ds-card color="dashed" class="mt-lg radius-lg">
+			<ds-card-content>
+				<div class="placeholder-content flex flex-direction-column justify-content-start gap-sm p-lg">
+					<div>
+						<div class="text-lg">Welcome pack</div>
+						<ds-heading level="h4" class="mt-xs">Terceros</ds-heading>
+					</div>
+
+					<div class="placeholder-indicator bg-yellow radius-rounded"></div>
+				</div>
+			</ds-card-content>
+		</ds-card>
+
+		<!-- VENTA CRUZADA -->
+		<ds-card color="dashed" class="mt-lg radius-lg">
+			<ds-card-content>
+				<div class="placeholder-content flex flex-direction-column justify-content-start gap-sm p-lg">
+					<div class="text-lg">Venta cruzada</div>
+				</div>
+			</ds-card-content>
+		</ds-card>
+	}
+</section>

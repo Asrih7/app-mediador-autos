@@ -1,0 +1,9 @@
+.boton-buscar {
+	width: 100%;
+}
+
+@media (min-width: 769px) {
+	.boton-buscar {
+		width: auto;
+	}
+}

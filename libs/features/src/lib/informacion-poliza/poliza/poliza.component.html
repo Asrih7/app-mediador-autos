@@ -1,0 +1,121 @@
+<ng-container *transloco="let t; prefix: 'informacion_poliza.poliza'">
+    <!-- Vehículo -->
+    <ds-card>
+        <ds-heading level="h3">{{ t('titulo_vehiculo') }}</ds-heading>
+        <ds-card-content class="p-base">
+            <ds-data horizontal="true">
+                <ds-data-item>
+                    <ds-data-label>{{ t('labels.vehiculo.marca') }}</ds-data-label>
+                    <ds-data-value>
+                        {{ detallesPoliza.riesgoAutos.vehiculos.marca }}
+                        {{ detallesPoliza.riesgoAutos.vehiculos.modelo }}
+                    </ds-data-value>
+                </ds-data-item>
+                <ds-data-item>
+                    <ds-data-label>{{ t('labels.vehiculo.matricula') }}</ds-data-label>
+                    <ds-data-value>
+                        {{ detallesPoliza.riesgoAutos.vehiculos.matricula }}
+                    </ds-data-value>
+                </ds-data-item>
+                <ds-data-item>
+                    <ds-data-label>{{ t('labels.vehiculo.bastidor') }}</ds-data-label>
+                    <ds-data-value>
+                        {{ detallesPoliza.riesgoAutos.vehiculos.bastidor }}
+                    </ds-data-value>
+                </ds-data-item>
+            </ds-data>
+            <ds-data horizontal="true">
+                <ds-data-item>
+                    <ds-data-label>{{ t('labels.vehiculo.fecha_matriculacion') }}</ds-data-label>
+                    <ds-data-value>
+                        {{ detallesPoliza.riesgoAutos.vehiculos.fechaMatriculacion }}
+                    </ds-data-value>
+                </ds-data-item>
+                <ds-data-item>
+                    <ds-data-label>{{ t('labels.vehiculo.color') }}</ds-data-label>
+                    <ds-data-value>
+                        {{ detallesPoliza.riesgoAutos.vehiculos.color }}
+                    </ds-data-value>
+                </ds-data-item>
+                <ds-data-item>
+                    <ds-data-label>{{ t('labels.vehiculo.potencia') }}</ds-data-label>
+                    <ds-data-value>
+                        {{ detallesPoliza.riesgoAutos.vehiculos.potencia }}
+                    </ds-data-value>
+                </ds-data-item>
+            </ds-data>
+            <ds-data horizontal="true">
+                <ds-data-item>
+                    <ds-data-label>{{ t('labels.vehiculo.plazas') }}</ds-data-label>
+                    <ds-data-value>
+                        {{ detallesPoliza.riesgoAutos.vehiculos.numeroPlazas }}
+                    </ds-data-value>
+                </ds-data-item>
+                <ds-data-item>
+                    <ds-data-label>{{ t('labels.vehiculo.puertas') }}</ds-data-label>
+                    <ds-data-value>
+                        {{ detallesPoliza.riesgoAutos.vehiculos.numeroPuertas }}
+                    </ds-data-value>
+                </ds-data-item>
+                <ds-data-item>
+                    <ds-data-label>{{ t('labels.vehiculo.uso') }}</ds-data-label>
+                    <ds-data-value>
+                        {{ detallesPoliza.riesgoAutos.vehiculos.uso }}
+                    </ds-data-value>
+                </ds-data-item>
+            </ds-data>
+            <ds-data horizontal="true">
+                <ds-data-item>
+                    <ds-data-label>{{ t('labels.vehiculo.tipo') }}</ds-data-label>
+                    <ds-data-value>
+                        {{ detallesPoliza.riesgoAutos.vehiculos.tipo }}
+                    </ds-data-value>
+                </ds-data-item>
+                <ds-data-item>
+                    <ds-data-label>{{ t('labels.vehiculo.fecha_adquisicion') }}</ds-data-label>
+                    <ds-data-value>
+                        {{ detallesPoliza.riesgoAutos.vehiculos.fechaAdquisicion }}
+                    </ds-data-value>
+                </ds-data-item>
+                <ds-data-item>
+                    <ds-data-label>{{ t('labels.vehiculo.codigo_postal') }}</ds-data-label>
+                    <ds-data-value>
+                        {{ detallesPoliza.riesgoAutos.vehiculos.codigoPostalMatriculacion }}
+                    </ds-data-value>
+                </ds-data-item>
+            </ds-data>
+            <ds-data horizontal="true">
+                <ds-data-item>
+                    <ds-data-label>{{ t('labels.vehiculo.accesorios') }}</ds-data-label>
+                    <ds-data-value>
+                        {{ detallesPoliza.riesgoAutos.vehiculos.accesorios || '-' }}
+                    </ds-data-value>
+                </ds-data-item>
+                <ds-data-item>
+                    <ds-data-label>{{ t('labels.vehiculo.remolque') }}</ds-data-label>
+                    <ds-data-value>
+                        {{ detallesPoliza.riesgoAutos.vehiculos.remolque ? 'Sí' : 'No' }}
+                    </ds-data-value>
+                </ds-data-item>
+                <ds-data-item>
+                    <ds-data-label>{{ t('labels.vehiculo.carroceria') }}</ds-data-label>
+                    <ds-data-value>
+                        {{ detallesPoliza.riesgoAutos.vehiculos.carrozado || '-' }}
+                    </ds-data-value>
+                </ds-data-item>
+            </ds-data>
+        </ds-card-content>
+    </ds-card>
+
+    <!-- Intervinientes -->
+    <ds-card>
+        <ds-heading level="h3">{{ t('titulo_intervinientes') }}</ds-heading>
+
+    </ds-card>
+
+    <!-- Coberturas -->
+    <ds-card>
+        <ds-heading level="h3">{{ t('titulo_coberturas') }}</ds-heading>
+
+    </ds-card>
+</ng-container>

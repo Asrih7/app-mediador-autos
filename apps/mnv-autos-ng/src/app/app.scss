@@ -1,0 +1,9 @@
+:host {
+	display: block;
+	height: 100%;
+}
+
+/* Pantalla informativa cuando no hay sesion valida: tarjeta centrada en la ventana. */
+.session-blocked {
+	max-width: 32rem;
+}

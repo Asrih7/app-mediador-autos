@@ -1,0 +1,86 @@
+<ds-card
+	flat
+	color="grey"
+	class="px-lg mb-lg"
+	*transloco="let t; prefix: 'features.primas.sections.otras_opciones'"
+>
+	<section class="w-full flex flex-direction-column">
+		<ds-heading level="h3" class="mb-sm">
+			{{ t('titulo_seccion') }}
+		</ds-heading>
+
+		@if (isLoading()) {
+			<div class="flex flex-direction-column align-items-center">
+				<ds-spinner class="my-md"></ds-spinner>
+			</div>
+		} @else if (areListLoaded() && areModalidadesLoaded()) {
+			<ds-accordion class="bg-white radius pr-base">
+				<ds-stack slot="summary" direction="row" class="p-base">
+					<ds-icon [svg]="insuranceIcon" size="xl"></ds-icon>
+					<ds-content class="align-self-center">
+						<ds-heading level="h4">{{ t('subtitulo') }}</ds-heading>
+					</ds-content>
+				</ds-stack>
+				<div slot="content">
+					<div class="w-full pt-2xs pb-sm">
+						<div class="flex w-full flex-direction-column px-sm">
+							<!-- Plazas aseguradas -->
+							<ds-select
+								class="px-sm w-full pb-2xs"
+								[label]="t('label_plazas')"
+								[value]="numeroPlazasAseguradas()"
+								(dsChange)="cambiarOpciones($event, 'numeroPlazasAseguradas')"
+								required
+							>
+								@for (item of numeroPlazas(); track item.value) {
+									<ds-select-option [value]="item.value">
+										{{ item.value }}
+									</ds-select-option>
+								}
+							</ds-select>
+
+							<!-- Capital fallecimiento -->
+							<ds-select
+								class="px-sm w-full pb-2xs"
+								[label]="t('label_capital_f')"
+								[value]="capitalFallecimiento()"
+								(dsChange)="cambiarOpciones($event, 'capitalFallecimiento')"
+								required
+							>
+								@for (item of capitalesFallecimiento(); track item.value) {
+									<ds-select-option [value]="item.value">
+										{{ item.value }}
+									</ds-select-option>
+								}
+							</ds-select>
+
+							<!-- Capital invalidez -->
+							<ds-select
+								class="px-sm w-full pb-2xs"
+								[label]="t('label_capital_i')"
+								[value]="capitalInvalidez()"
+								(dsChange)="cambiarOpciones($event, 'capitalInvalidez')"
+								required
+							>
+								@for (item of capitalesInvalidez(); track item.value) {
+									<ds-select-option [value]="item.value">
+										{{ item.value }}
+									</ds-select-option>
+								}
+							</ds-select>
+						</div>
+
+						<!-- Botón de recálculo -->
+						<div class="w-6 m-sm px-sm">
+							<ds-button color="secondary" wide (dsClick)="aplicarOtrasOpciones()" [disabled]="!areDiffs()">
+								{{ t('recalcular') }}
+							</ds-button>
+						</div>
+					</div>
+				</div>
+			</ds-accordion>
+		} @else {
+			<ds-snackbar color="danger" message="Sección temporalmente no disponible."></ds-snackbar>
+		}
+	</section>
+</ds-card>

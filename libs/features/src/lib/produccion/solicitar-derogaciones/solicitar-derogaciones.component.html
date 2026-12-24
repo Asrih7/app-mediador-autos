@@ -1,0 +1,77 @@
+<div class="flex flex-direction-column gap-base w-full max-w-screen" *transloco="let t">
+	@if (requestedQuote(); as quote) {
+		<lib-resultado-cotizacion
+			[titulo]="t('features.produccion.derogaciones.confirmacion.titulo')"
+			[numeroCotizacion]="quote.numeroCotizacion"
+			(nuevoPresupuesto)="nuevoPresupuesto()"
+		></lib-resultado-cotizacion>
+	} @else if (store.state(); as project) {
+		<ds-heading level="h2">{{ t('features.produccion.derogaciones.titulo') }}</ds-heading>
+
+		<!-- 🔄 1. Bind directly to the single source of truth: clienteStore -->
+		@if (clienteStore.state(); as clientData) {
+			<lib-datos-personales
+				[state]="datosPersonales()"
+				[documentTypes]="documentTypes"
+				[nationalities]="nationalities"
+				translationPrefix="features.produccion.sections"
+				(dataChange)="onDatosPersonalesChange($event)"
+			></lib-datos-personales>
+
+			<ds-card class="mt-base w-full px-lg" flat color="grey">
+				<ds-card-content>
+					<lib-direccion-cliente
+						[titulo]="t('features.produccion.sections.direccion_cliente.titulo_bloque')"
+						tituloNivel="h3"
+						busquedaColumnClass="is-12"
+						columnClass="is-6 mobile:is-12"
+						[direccion]="clienteStore.direccion()"
+						translationPrefix="features.produccion.sections"
+						(direccionChange)="clienteStore.updateDireccion($event)"
+					></lib-direccion-cliente>
+				</ds-card-content>
+			</ds-card>
+		}
+
+		<ds-card class="w-full px-lg" flat color="grey">
+			<ds-card-content>
+				<ds-heading level="h3">{{ t('features.produccion.derogaciones.notas.titulo') }}</ds-heading>
+				<ds-textarea
+					name="notasDerogacion"
+					rows="5"
+					[label]="t('features.produccion.derogaciones.notas.label')"
+					[required]="false"
+					[value]="project.notasDerogacion"
+					[placeholder]="t('features.produccion.derogaciones.notas.placeholder')"
+					(dsInput)="store.updateData({ notasDerogacion: $event.detail ?? '' })"
+				></ds-textarea>
+			</ds-card-content>
+		</ds-card>
+
+		<lib-comunicaciones
+			[state]="project.comunicaciones"
+			(comunicacionesChange)="store.updateComunicaciones($event)"
+		></lib-comunicaciones>
+
+		<div class="no-print flex justify-content-space-between align-items-center gap-sm mt-base">
+			<ds-button color="secondary" (click)="imprimir()">
+				{{ t('features.produccion.derogaciones.actions.imprimir') }}
+			</ds-button>
+			<div class="flex justify-content-end align-items-center gap-sm">
+				<ds-button color="secondary" (click)="volver()">
+					{{ t('features.produccion.derogaciones.actions.volver') }}
+				</ds-button>
+
+				<!-- 🔄 2. Bind disabled/loading hooks directly to the reactive store signals -->
+				<ds-button
+					color="primary"
+					[disabled]="store.isSubmitting()"
+					[loading]="store.isSubmitting()"
+					(click)="solicitarDerogacion()"
+				>
+					{{ t('features.produccion.derogaciones.actions.solicitar') }}
+				</ds-button>
+			</div>
+		</div>
+	}
+</div>

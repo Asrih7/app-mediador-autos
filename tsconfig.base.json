@@ -1,0 +1,37 @@
+{
+	"compileOnSave": false,
+	"compilerOptions": {
+		"rootDir": ".",
+		"sourceMap": true,
+		"declaration": false,
+		"moduleResolution": "node",
+		"emitDecoratorMetadata": true,
+		"experimentalDecorators": true,
+		"importHelpers": true,
+		"target": "es2015",
+		"module": "esnext",
+		"lib": ["es2020", "dom"],
+		"skipLibCheck": true,
+		"skipDefaultLibCheck": true,
+		"paths": {
+			"@mnv-autos/core": ["./libs/core/src/index.ts"],
+			"@mnv-autos/data": ["./libs/data/src/index.ts"],
+			"@mnv-autos/features": ["./libs/features/src/index.ts"],
+			"@mnv-autos/features/shell": ["./libs/features/src/lib/shell/index.ts"],
+			"@mnv-autos/features/tu-cliente": ["./libs/features/src/lib/tu-cliente/index.ts"],
+			"@mnv-autos/features/vehiculos": ["./libs/features/src/lib/vehiculos/index.ts"],
+			"@mnv-autos/features/conductores": ["./libs/features/src/lib/conductores/index.ts"],
+			"@mnv-autos/features/primas-y-coberturas": ["./libs/features/src/lib/primas-y-coberturas/index.ts"],
+			"@mnv-autos/features/produccion": ["./libs/features/src/lib/produccion/index.ts"],
+			"@mnv-autos/features/simulacion": ["./libs/features/src/lib/simulacion/index.ts"],
+			"@mnv-autos/shared": ["./libs/shared/src/index.ts"],
+			"@mnv-autos/ui": ["./libs/ui/src/index.ts"]
+		},
+		"strict": false,
+		"noUncheckedSideEffectImports": false,
+		"types": ["*"],
+		"esModuleInterop": false,
+		"ignoreDeprecations": "6.0"
+	},
+	"exclude": ["node_modules", "tmp"]
+}

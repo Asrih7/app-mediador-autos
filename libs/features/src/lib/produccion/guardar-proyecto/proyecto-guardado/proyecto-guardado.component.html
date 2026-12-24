@@ -1,0 +1,36 @@
+<div
+	*transloco="let t; prefix: 'features.produccion.confirmacion.proyecto_guardado'"
+	class="flex flex-direction-column gap-base"
+>
+	<lib-tarjeta-confirmacion
+		[titulo]="t('titulo')"
+		[referenciaLabel]="t('numero_label')"
+		[referencia]="numeroCotizacion()"
+	>
+		<div
+			class="flex align-items-end justify-content-space-between gap-base p-base mobile:flex-direction-column mobile:align-items-stretch"
+		>
+			<dl class="confirmation-data ds-grid is-multiline flex-1 w-full gap-base">
+				<div class="ds-col is-12 tablet:is-6">
+					<dt>{{ t('cliente_label') }}</dt>
+					<dd>{{ cliente() }}</dd>
+				</div>
+				<div class="ds-col is-12 tablet:is-6">
+					<dt>{{ t('fecha_guardado_label') }}</dt>
+					<dd>{{ fechaGuardado() | date: 'dd/MM/yyyy' }}</dd>
+				</div>
+			</dl>
+			<ds-button color="link" (click)="abrirModal()">
+				<span class="inline-flex align-items-center gap-sm">
+					<ds-icon [svg]="iconoDescargar" size="sm" aria-hidden="true"></ds-icon>
+					{{ t('descargar_presupuesto') }}
+				</span>
+			</ds-button>
+		</div>
+	</lib-tarjeta-confirmacion>
+
+	<div class="flex justify-content-end gap-base mobile:flex-direction-column mobile:align-items-stretch">
+		<ds-button color="secondary" (click)="inicio.emit()">{{ t('inicio') }}</ds-button>
+		<ds-button color="primary" (click)="irProyectos.emit()">{{ t('ir_proyectos') }}</ds-button>
+	</div>
+</div>

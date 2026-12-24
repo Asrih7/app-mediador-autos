@@ -1,0 +1,43 @@
+<ng-container *transloco="let t; prefix: 'features.produccion.confirmacion.proyecto_guardado.modal'">
+	<ds-modal-header>
+		<ds-heading level="h3">{{ t('titulo') }}</ds-heading>
+	</ds-modal-header>
+	<ds-modal-body>
+		<fieldset
+			class="modal-selection m-none p-none"
+			[attr.aria-describedby]="feedback() === 'selectionRequired' ? 'descarga-presupuesto-error' : null"
+		>
+			<legend class="mb-base">{{ t('descripcion') }}</legend>
+			<ds-checkbox-group [vertical]="true" [invalid]="feedback() === 'selectionRequired'">
+				<ds-checkbox name="seleccionarTodo" [checked]="seleccionarTodo()" (dsChange)="cambiarTodo($event.detail)">
+					{{ t('seleccionar_todo') }}
+				</ds-checkbox>
+				<ds-checkbox
+					name="condicionesParticulares"
+					[checked]="particulares()"
+					(dsChange)="cambiarParticulares($event.detail)"
+				>
+					{{ t('condiciones_particulares') }}
+				</ds-checkbox>
+				<ds-checkbox name="condicionesGenerales" [checked]="generales()" (dsChange)="cambiarGenerales($event.detail)">
+					{{ t('condiciones_generales') }}
+				</ds-checkbox>
+			</ds-checkbox-group>
+		</fieldset>
+
+		@if (feedback() === 'selectionRequired') {
+			<ds-notification id="descarga-presupuesto-error" color="outline-red" role="alert" class="block mt-base">
+				{{ t('seleccion_requerida') }}
+			</ds-notification>
+		} @else if (feedback() === 'unavailable') {
+			<ds-notification color="outline-yellow" role="status" class="block mt-base">
+				{{ t('no_disponible') }}
+			</ds-notification>
+		}
+
+		<div class="flex justify-content-end gap-sm mt-base">
+			<ds-button color="link" (click)="cancelar()">{{ t('cancelar') }}</ds-button>
+			<ds-button color="primary" (click)="descargar()">{{ t('descargar') }}</ds-button>
+		</div>
+	</ds-modal-body>
+</ng-container>

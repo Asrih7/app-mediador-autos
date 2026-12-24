@@ -1,0 +1,37 @@
+<ds-card
+	flat
+	color="grey-light"
+	class="w-full px-lg"
+	*transloco="let t; prefix: 'features.simulacion.sections.accesorios'"
+>
+	<ds-heading level="h3">{{ t('titulo') }}</ds-heading>
+	<p class="text-sm mb-md text-grey mt-sm">{{ t('subtitulo') }}</p>
+
+	<ds-radio-group [required]="true"
+		tile
+		hideTrigger
+		[value]="flowState().tipoDeclaracionAccesorios ?? ''"
+		(dsChange)="onRadioFlujoChange($event)"
+		cols="4"
+	>
+		<ds-radio value="SI">{{ t('opcion_si') }}</ds-radio>
+		<ds-radio value="NO_DECLARAR">{{ t('opcion_no_declarar') }}</ds-radio>
+	</ds-radio-group>
+
+	@if (flowState().tipoDeclaracionAccesorios === 'SI') {
+		<div class="bg-grey-lighter my-base radius">
+			<ds-input
+				class="ds-col is-6 p-none"
+				[label]="t('label_importe')"
+				[description]="t('maximo_importe')"
+				[required]="false"
+				maxLength="6"
+				allowed-key-press="[0-9]"
+				[placeholder]="t('placeholder_importe')"
+				[value]="flowState().importeManualAccesorios ?? null"
+				(dsInput)="onImporteManualChange($event)"
+			>
+			</ds-input>
+		</div>
+	}
+</ds-card>

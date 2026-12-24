@@ -1,0 +1,117 @@
+<header class="mb-base" *transloco="let t">
+	<h1 class="text-2xl my-lg">{{ t(flowService.currentStepTitle()) }}</h1>
+
+	<!-- Oculta el stepper en el flujo de simulación -->
+	@if (!simulacionStore.isComplete()) {
+		<ds-steps [value]="flowService.activeRouteStep()" (dsChange)="onStepClick($event)">
+			<ds-step name="tu-cliente" label="Tu cliente" [done]="store.isClienteComplete()"></ds-step>
+
+			<ds-step
+				name="vehiculos"
+				label="Vehículos"
+				[disabled]="!store.isClienteComplete()"
+				[done]="store.isVehiculoComplete()"
+			>
+			</ds-step>
+
+			<ds-step
+				name="intervinientes"
+				label="Intervinientes"
+				[disabled]="!store.isVehiculoComplete()"
+				[done]="store.isConductoresComplete()"
+			>
+			</ds-step>
+
+			<ds-step
+				name="primas-y-coberturas"
+				label="Primas y coberturas"
+				[disabled]="!store.isConductoresComplete()"
+				[done]="store.isPrimasCoberturasComplete()"
+			>
+			</ds-step>
+
+			<ds-step
+				name="produccion"
+				[label]="t(flowService.productionStepLabelKey())"
+				[disabled]="!store.isPrimasCoberturasComplete()"
+				[done]="store.isFinalFlowComplete()"
+			>
+			</ds-step>
+
+			<!-- Paneles vacíos: activan el modo con paneles de ds-steps (etiquetas visibles). El contenido va en el router-outlet -->
+			<ds-step-panel for="tu-cliente"></ds-step-panel>
+			<ds-step-panel for="vehiculos"></ds-step-panel>
+			<ds-step-panel for="intervinientes"></ds-step-panel>
+			<ds-step-panel for="primas-y-coberturas"></ds-step-panel>
+			<ds-step-panel for="produccion"></ds-step-panel>
+		</ds-steps>
+	}
+</header>
+
+<main class="w-full">
+	<router-outlet></router-outlet>
+</main>
+
+<footer class="shell-footer w-full my-xl" *transloco="let t">
+	@let esPasoPrimas = flowService.activeRouteStep() === 'primas-y-coberturas';
+	@if (esPasoPrimas && primasStore.primaSeleccionada() > 0) {
+		<ds-sheet containerSize="fluid" class="shell-sheet mx-auto">
+			<ds-stack direction="row" class="justify-content-space-between">
+				<!-- Prima total de escenario seleccionado -->
+				<ds-heading level="h3">
+					{{ primasStore.primaSeleccionada() | currency: 'EUR' : 'symbol' : '1.2-2' : 'es-ES' }}
+				</ds-heading>
+
+				<ds-button-group>
+					<!-- Paso anterior -->
+					<ds-button color="secondary" (dsClick)="onBack()">
+						{{ t(flowService.backButtonLabelKey()) }}
+					</ds-button>
+
+					<!-- Guardar proyecto -->
+					<ds-button
+						color="primary"
+						(dsClick)="primasStore.guardarProyecto()"
+						[disabled]="store.primasDisableMainActions()"
+					>
+						{{ t(flowService.nextButtonLabelKey()) }}
+					</ds-button>
+
+					@if (simulacionStore.isComplete()) {
+						<!-- Iniciar cotización -->
+						<ds-button color="primary" (dsClick)="startCotization()">
+							{{ t('features.primas.footer.boton_iniciar_cotizacion') }}
+						</ds-button>
+					} @else {
+						<ds-button
+							color="primary"
+							(dsClick)="primasStore.contratarModalidad()"
+							[disabled]="store.primasDisableMainActions()"
+						>
+							{{ t('features.primas.footer.boton_contratar') }}
+							<!-- TODO: AGREGAR CASO DEROGACIÓN -->
+						</ds-button>
+					}
+				</ds-button-group>
+			</ds-stack>
+		</ds-sheet>
+	} @else if (!esPasoPrimas) {
+		<div class="flex flex-direction-row justify-content-end gap-sm">
+			<div>
+				@if (flowService.activeRouteStep() !== 'tu-cliente' && flowService.activeRouteStep() !== 'produccion') {
+					<ds-button color="secondary" (dsClick)="onBack()">
+						{{ t(flowService.backButtonLabelKey()) }}
+					</ds-button>
+				}
+			</div>
+
+			<div>
+				@if (flowService.activeRouteStep() !== 'produccion') {
+					<ds-button color="primary" [disabled]="!flowService.isCurrentPageValid()" (dsClick)="onNext()">
+						{{ t(flowService.nextButtonLabelKey()) }}
+					</ds-button>
+				}
+			</div>
+		</div>
+	}
+</footer>

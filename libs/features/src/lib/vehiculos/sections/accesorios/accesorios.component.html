@@ -1,0 +1,130 @@
+<ds-card flat class="w-full px-lg" *transloco="let t; prefix: 'features.vehiculos.sections.accesorios'">
+	<ds-heading level="h3">
+		{{ t('titulo_seccion') }}
+	</ds-heading>
+
+	@if (flowState().accesoriosSeleccionados.length > 0) {
+		<div class="flex flex-wrap">
+			@for (item of flowState().accesoriosSeleccionados; track item.id) {
+				<ds-tag closable color="purple-light" (dsCloseClick)="removeAccesorioTag(item)">
+					{{ item.descripcion }}
+				</ds-tag>
+			}
+		</div>
+	}
+
+	<p class="text-hint font-weight-bold my-xs">{{ t('pregunta_adicionales') }}</p>
+	<p class="text-sm mb-base">{{ t('descripcion_cobertura') }}</p>
+
+	<ds-radio-group
+		[required]="true"
+		tile
+		hideTrigger
+		class="mb-sm"
+		cols="3"
+		[value]="flowState().tipoDeclaracionAccesorios || 'SOLO_SERIE'"
+		(dsChange)="onRadioFlujoChange($event)"
+	>
+		<ds-radio value="SI" class="radio-tile-solid ds-col is-2 text-align-center">{{ t('opcion_si') }}</ds-radio>
+		<ds-radio value="SOLO_SERIE" class="radio-tile-solid ds-col is-2 text-align-center">{{ t('opcion_solo_serie') }}</ds-radio>
+		<ds-radio value="NO_DECLARAR" class="radio-tile-solid ds-col is-2 text-align-center">{{ t('opcion_no_declarar') }}</ds-radio>
+	</ds-radio-group>
+
+	@if (flowState().tipoDeclaracionAccesorios === 'SI') {
+		<div class="">
+			<ds-tabs
+				[value]="flowState().pestanaAccesoriosActiva || 'GENERICOS'"
+				(dsChange)="onSubTabChange($event.detail.value)"
+			>
+				<ds-tab name="GENERICOS">Genéricos</ds-tab>
+				<ds-tab name="FABRICANTE">Fabricante</ds-tab>
+				<ds-tab name="IMPORTE">Declarar solo importe</ds-tab>
+				<ds-tab-panel class="" for="GENERICOS"></ds-tab-panel>
+				<ds-tab-panel for="FABRICANTE"></ds-tab-panel>
+				<ds-tab-panel for="IMPORTE"></ds-tab-panel>
+			</ds-tabs>
+
+			@if (accesoriosCatalog().length === 0 && flowState().pestanaAccesoriosActiva !== 'IMPORTE') {
+				<div class="my-base">
+					<ds-notification color="outline-default">
+						<span class="text-md font-weight-bold">
+							{{ t('no_accesorios_disponibles_titulo') || 'No se han encontrado accesorios catalogados' }}
+						</span>
+						<p class="text-sm mt-xs text-grey">
+							{{ t('no_accesorios_disponibles_descripcion') }}
+						</p>
+					</ds-notification>
+				</div>
+			}
+
+			@if (
+				accesoriosCatalog().length > 0 &&
+				(flowState().pestanaAccesoriosActiva === 'GENERICOS' || flowState().pestanaAccesoriosActiva === 'FABRICANTE')
+			) {
+				<ds-input
+					type="text"
+					class="mb-base"
+					[label]="t('placeholder_input_buscar')"
+					[required]="false"
+					[placeholder]="t('placeholder_input_buscar')"
+					(dsInput)="filtroBusqueda.set($event.detail || '')"
+				>
+					<ds-icon slot="start" [svg]="iconoBuscar" aria-hidden="true"></ds-icon>
+				</ds-input>
+
+				<div class="flex flex-direction-column gap-sm">
+					<ds-list>
+						@for (grupo of accesoriosAgrupados(); track grupo.categoria) {
+							<ds-item variant="accordion" [label]="grupo.etiqueta">
+								<ds-checkbox-group
+									slot="accordion-content"
+									tile
+									class="lista-accesorios flex flex-direction-column gap-sm w-full mt-xs flex-1 overflow-y-auto overflow-x-hidden"
+								>
+									@for (acc of grupo.items; track acc.id) {
+										<ds-checkbox
+											[name]="'acc-' + acc.id"
+											[value]="acc.id"
+											[checked]="isChecked(acc.id)"
+											(dsChange)="toggleAccesorio(acc, $event.detail)"
+										>
+											<div class="w-full flex align-items-center justify-content-space-between flex-wrap py-xs">
+												<div class="descripcion-accesorio flex-initial pr-base">
+													<ds-content>
+														<ds-label class="text-md font-weight-regular text-disabled white-space-normal">
+															{{ acc.descripcion }}
+														</ds-label>
+													</ds-content>
+												</div>
+											</div>
+										</ds-checkbox>
+									}
+								</ds-checkbox-group>
+							</ds-item>
+						}
+					</ds-list>
+				</div>
+
+				<div class="flex justify-content-end mt-base">
+					<ds-button color="primary" [disabled]="botonConfirmarDeshabilitado()" (click)="confirmarSeleccionFinal()">
+						{{ t('confirmar_accesorios') }}
+					</ds-button>
+				</div>
+			}
+
+			@if (flowState().pestanaAccesoriosActiva === 'IMPORTE') {
+				<div class="p-base bg-grey-lighter mb-base radius">
+					<ds-input
+						type="number"
+						label="Introduce el importe total de accesorios adicionales (€)"
+						[required]="false"
+						[placeholder]="t('placeholder_importe')"
+						[value]="importeManualActual()"
+						(dsInput)="onImporteManualChange($event)"
+					>
+					</ds-input>
+				</div>
+			}
+		</div>
+	}
+</ds-card>
